@@ -1,69 +1,69 @@
 ﻿area,strategic_market,count
-Analytics,UNKNOWN,392
-Analytics,BRAZIL,56
+Analytics,UNKNOWN,394
+Analytics,BRAZIL,57
 Analytics,US_CANADA_NEARSHORE,16
 Analytics,LATAM_USD,11
 Analytics,EUROPE,5
 Analytics,SPAIN_EU,2
-BI,UNKNOWN,54
+BI,UNKNOWN,55
 BI,BRAZIL,6
-BI,US_CANADA_NEARSHORE,3
+BI,US_CANADA_NEARSHORE,2
 BI,LATAM_USD,1
-Consulting,UNKNOWN,641
-Consulting,EUROPE,42
-Consulting,BRAZIL,29
-Consulting,LATAM_USD,28
-Consulting,US_CANADA_NEARSHORE,17
-Consulting,SPAIN_EU,13
-Data Engineering,UNKNOWN,474
-Data Engineering,BRAZIL,106
-Data Engineering,US_CANADA_NEARSHORE,13
+Consulting,UNKNOWN,661
+Consulting,EUROPE,44
+Consulting,LATAM_USD,30
+Consulting,BRAZIL,28
+Consulting,US_CANADA_NEARSHORE,18
+Consulting,SPAIN_EU,14
+Data Engineering,UNKNOWN,468
+Data Engineering,BRAZIL,104
 Data Engineering,LATAM_USD,12
+Data Engineering,US_CANADA_NEARSHORE,12
 Data Engineering,EUROPE,8
-Data Engineering,SPAIN_EU,4
-Data Science / AI,UNKNOWN,127
+Data Engineering,SPAIN_EU,3
+Data Science / AI,UNKNOWN,129
 Data Science / AI,BRAZIL,24
 Data Science / AI,EUROPE,6
-Data Science / AI,LATAM_USD,4
 Data Science / AI,US_CANADA_NEARSHORE,4
-Data Science / AI,SPAIN_EU,1
-HR,UNKNOWN,1184
+Data Science / AI,LATAM_USD,3
+Data Science / AI,SPAIN_EU,2
+HR,UNKNOWN,1210
 HR,BRAZIL,88
-HR,LATAM_USD,35
+HR,LATAM_USD,42
 HR,US_CANADA_NEARSHORE,22
 HR,SPAIN_EU,14
 HR,EUROPE,9
-Management,UNKNOWN,2292
+Management,UNKNOWN,2356
 Management,BRAZIL,244
-Management,LATAM_USD,152
-Management,EUROPE,122
+Management,LATAM_USD,162
+Management,EUROPE,121
 Management,US_CANADA_NEARSHORE,59
-Management,SPAIN_EU,39
-Operations,UNKNOWN,161
-Operations,BRAZIL,15
-Operations,LATAM_USD,5
+Management,SPAIN_EU,40
+Operations,UNKNOWN,170
+Operations,BRAZIL,17
+Operations,LATAM_USD,4
+Operations,SPAIN_EU,3
 Operations,US_CANADA_NEARSHORE,3
 Operations,EUROPE,2
-Operations,SPAIN_EU,2
-Other,UNKNOWN,3170
-Other,BRAZIL,308
-Other,LATAM_USD,132
-Other,US_CANADA_NEARSHORE,110
-Other,EUROPE,99
+Other,UNKNOWN,3216
+Other,BRAZIL,312
+Other,LATAM_USD,137
+Other,US_CANADA_NEARSHORE,109
+Other,EUROPE,104
 Other,SPAIN_EU,47
-Product,UNKNOWN,82
-Product,BRAZIL,18
+Product,UNKNOWN,81
+Product,BRAZIL,19
 Product,EUROPE,3
 Product,US_CANADA_NEARSHORE,3
 Product,SPAIN_EU,1
-Recruiting,UNKNOWN,3039
-Recruiting,LATAM_USD,210
-Recruiting,BRAZIL,108
+Recruiting,UNKNOWN,3190
+Recruiting,LATAM_USD,233
+Recruiting,BRAZIL,116
 Recruiting,EUROPE,70
-Recruiting,US_CANADA_NEARSHORE,65
-Recruiting,SPAIN_EU,47
-Software Engineering,UNKNOWN,115
-Software Engineering,BRAZIL,21
+Recruiting,US_CANADA_NEARSHORE,67
+Recruiting,SPAIN_EU,51
+Software Engineering,UNKNOWN,116
+Software Engineering,BRAZIL,20
 Software Engineering,US_CANADA_NEARSHORE,7
 Software Engineering,EUROPE,5
 Software Engineering,LATAM_USD,3

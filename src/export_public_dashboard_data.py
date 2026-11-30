@@ -18,7 +18,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from src.message_freshness import read_message_freshness
+from src.message_freshness import read_message_freshness, latest_message_date
 from src.connection_freshness import read_connection_freshness
 
 logger = logging.getLogger(__name__)
@@ -1327,7 +1327,7 @@ def _build_lead_reactivation_summary(lead_reactivation: dict) -> dict:
         "messages_csv_available", "total_conversations", "this_week_count",
         "needs_my_response", "hot_reactivation_leads", "hot_leads",
         "warm_reactivation_leads", "warm_leads", "career_site_follow_ups",
-        "follow_up_due",
+        "follow_up_due", "operational_triage",
     ]
     return {k: lr[k] for k in fields if k in lr}
 
@@ -1660,6 +1660,9 @@ def export_public_dashboard_data(
                 "message_dependent_sections_status": (
                     "refreshed" if messages_available else "stale_until_messages_export_arrives"
                 ),
+                # Newest message INSIDE the export (can precede the export date).
+                "latest_message_date_in_export": (
+                    latest_message_date(ROOT / "messages.csv") if messages_available else None),
                 "note": None if messages_available else (
                     f"Messages.csv was not included in the {freshness.get('current_snapshot_date') or today_str} "
                     f"export. Message-driven sections reflect the last available messages export "

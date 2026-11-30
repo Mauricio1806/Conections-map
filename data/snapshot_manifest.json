@@ -454,6 +454,31 @@
         "company_follows": "679ce65bf5e61a8f"
       },
       "previous_snapshot_id": "snap-2026-11-08"
+    },
+    {
+      "snapshot_id": "snap-2026-11-30",
+      "snapshot_date": "2026-11-30",
+      "folder": "30-11",
+      "ingested_at": "2026-11-30T20:29:18",
+      "connections_rows": 14685,
+      "invitations_rows": 5305,
+      "messages_rows": 13508,
+      "messages_available": true,
+      "connections_available": true,
+      "company_follows_rows": 99,
+      "schema_hashes": {
+        "connections": "21a0ae310c07",
+        "invitations": "df23d51f73dd",
+        "messages": "d196d0cc912f",
+        "company_follows": "cf462610629b"
+      },
+      "file_hashes": {
+        "connections": "5a3aa9d06eb8dae7",
+        "invitations": "385ee2df936c8005",
+        "messages": "fa02335bbe698f4b",
+        "company_follows": "53c522b12b321d1e"
+      },
+      "previous_snapshot_id": "snap-2026-11-15"
     }
   ]
 }

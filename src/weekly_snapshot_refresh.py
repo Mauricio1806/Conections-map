@@ -258,8 +258,12 @@ def _parse_snapshot_date(folder_name: str, explicit_date: str | None, ref_year: 
     return None
 
 
-def find_previous_snapshot_folder(current_folder_name: str, ref_year: int) -> Path | None:
-    """Auto-detect the most recent OTHER dated snapshot folder in the project root."""
+def find_previous_snapshot_folder(current_folder_name: str, ref_year: int,
+                                  current_date: date | None = None) -> Path | None:
+    """Auto-detect the most recent dated snapshot folder STRICTLY BEFORE the
+    current snapshot. (Choosing simply the newest other folder would diff an
+    intermediate catch-up snapshot, e.g. 22-11, against a later 30-11 folder.)"""
+    current_date = current_date or _parse_snapshot_date(current_folder_name, None, ref_year)
     candidates = []
     for p in ROOT_DIR.iterdir():
         if not p.is_dir() or p.name in NON_SNAPSHOT_DIRS or p.name.startswith("."):
@@ -267,7 +271,7 @@ def find_previous_snapshot_folder(current_folder_name: str, ref_year: int) -> Pa
         if p.name == current_folder_name or not SNAPSHOT_DIR_RE.match(p.name):
             continue
         d = _parse_snapshot_date(p.name, None, ref_year)
-        if d:
+        if d and (current_date is None or d < current_date):
             candidates.append((d, p))
     if not candidates:
         return None
@@ -797,7 +801,9 @@ def main():
     if args.previous_folder:
         previous_folder = ROOT_DIR / args.previous_folder
     else:
-        previous_folder = find_previous_snapshot_folder(args.snapshot_folder, ref_year)
+        previous_folder = find_previous_snapshot_folder(
+            args.snapshot_folder, ref_year,
+            datetime.strptime(args.snapshot_date, "%Y-%m-%d").date())
         if previous_folder:
             logger.info(f"  Auto-detected previous snapshot folder: {previous_folder.name}")
         else:

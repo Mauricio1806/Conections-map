@@ -1,26 +1,26 @@
 # Executive Strategy Report
-> Generated: **November 16, 2026**  
+> Generated: **November 30, 2026**  
 > ⚠️ *LinkedIn exports do not include location data. Market classification is inferred from company/title keywords only.*
 
 ---
 
 ## 1. Network Summary
 
-- **Total connections:** 14,212
+- **Total connections:** 14,597
 - **High-confidence inferred:** 0 (0%)
-- **Unknown market:** 11,721 (82.5%)
+- **Unknown market:** 12,035 (82.4%)
 
 | Market (V2) | Count |
 |-------------|-------|
-| Brazil | 912 |
-| LATAM USD | 489 |
-| US/Canada Nearshore | 280 |
+| Brazil | 914 |
+| LATAM USD | 529 |
+| US/Canada Nearshore | 285 |
 | Spain/EU | 64 |
-| Europe | 184 |
-| Global Staffing | 66 |
-| Global Tech | 7 |
-| Global Consulting | 489 |
-| Unknown | 11,721 (82.5%) |
+| Europe | 186 |
+| Global Staffing | 68 |
+| Global Tech | 6 |
+| Global Consulting | 510 |
+| Unknown | 12,035 (82.4%) |
 
 ---
 
@@ -55,7 +55,7 @@
 
 ## 4. Data Quality Warning
 
-- **82.5% of your network has no market signal.**
+- **82.4% of your network has no market signal.**
 - This is normal for LinkedIn exports — location is NOT included.
 - Fix this by filling in `outputs/company_market_mapping_template.csv`.
 - Each company you map reduces UNKNOWN and improves score accuracy.

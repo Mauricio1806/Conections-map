@@ -11,7 +11,8 @@
 10Pearls LATAM,LATAM_USD_CONFIRMED,0.85,10pearls
 11x,LOW_VALUE_UNRESOLVED,0.1,11x
 12Build,GLOBAL_OPPORTUNITY,0.55,12build
-1950Labs,GLOBAL_OPPORTUNITY,0.55,1950labs
+1950Labs,LATAM_USD_LIKELY,0.7,1950labs
+1DOC3,LATAM_USD_CONFIRMED,0.85,1doc3
 1GLOBAL,GLOBAL_OPPORTUNITY,0.55,1global
 1st solution consulting gmbh,GLOBAL_CONSULTING,0.9,1st solution
 200DEV,NEEDS_COMPANY_MAPPING,0.4,200dev
@@ -83,6 +84,7 @@ ABA - WORK in AUSTRIA (Austrian Business Agency),SPAIN_EU_CONFIRMED,0.85,aba - w
 ABANCA Portugal,SPAIN_EU_CONFIRMED,0.85,abanca portugal
 ABB,LOW_VALUE_UNRESOLVED,0.1,abb
 ABN Paletes,LANGUAGE_PORTUGUESE_MARKET,0.65,abn paletes
+ABRH - Regional Florianópolis,NEEDS_COMPANY_MAPPING,0.4,abrh - regional florianópolis
 ABTEC Associação Brasileira de Educação e Tecnologia (FIAP),BRAZIL_CONFIRMED,0.85,abtec associação brasileira de educação e tecnologia (fiap)
 ACE Money Transfer,GLOBAL_CONSULTING,0.9,ace money transfer
 ACHS,LATAM_USD_LIKELY,0.7,achs
@@ -92,19 +94,23 @@ ACR Safety on Lifting & Handling,LANGUAGE_PORTUGUESE_MARKET,0.65,acr safety on l
 ACTIEF Personalmanagement GmbH,NEEDS_COMPANY_MAPPING,0.4,actief personalmanagement
 ACV Auctions,GLOBAL_OPPORTUNITY,0.55,acv auctions
 AD'ORO S/A,LANGUAGE_PORTUGUESE_MARKET,0.65,ad'oro
+ADAE - Associação Duquecaxiense de Arquitetos e Engenheiros,LANGUAGE_PORTUGUESE_MARKET,0.65,adae - associação duquecaxiense de arquitetos e engenheiros
 ADATA Brazil S/A,BRAZIL_CONFIRMED,0.85,adata
 "ADATA Technology Co., Ltd",GLOBAL_OPPORTUNITY,0.55,adata co
 ADDMORE Services LLC,LATAM_USD_CONFIRMED,0.85,addmore
 ADEPARA,NEEDS_COMPANY_MAPPING,0.4,adepara
 ADITO Software GmbH,GLOBAL_TECH,0.75,adito software
+ADL Digital Lab,GLOBAL_TECH,0.75,adl lab
 ADMIRAL Group,NEEDS_COMPANY_MAPPING,0.4,admiral
 ADP Brazil Labs,BRAZIL_CONFIRMED,0.85,adp labs
 ADVANCED SCHEMA,NEEDS_COMPANY_MAPPING,0.4,advanced schema
 AE Talents Group Inc,NEEDS_COMPANY_MAPPING,0.4,ae talents
 AEP Talento,NEEDS_COMPANY_MAPPING,0.4,aep talento
+AES Servicios América,NEEDS_COMPANY_MAPPING,0.4,aes servicios américa
 AESC - Associação Educadora São Carlos,LANGUAGE_PORTUGUESE_MARKET,0.65,aesc - associação educadora são carlos
 "AEVUM Asesores Patrimoniales, S.C",LATAM_USD_CONFIRMED,0.85,"aevum asesores patrimoniales, s.c"
 AFAP Itaú,BRAZIL_CONFIRMED,0.85,afap itaú
+AFEAG MG,NEEDS_COMPANY_MAPPING,0.4,afeag mg
 AFIP-Associação Fundo de Incentivo à Pesquisa,LANGUAGE_PORTUGUESE_MARKET,0.65,afip-associação fundo de incentivo à pesquisa
 AFP Modelo,NEEDS_COMPANY_MAPPING,0.4,afp modelo
 AFPESP,LANGUAGE_PORTUGUESE_MARKET,0.65,afpesp
@@ -114,6 +120,7 @@ AGLH consultores,BRAZIL_CONFIRMED,0.85,aglh consultores
 AGRIPAC BOLIVIANA AGROINDUSTRIAL S.A,LANGUAGE_PORTUGUESE_MARKET,0.65,agripac boliviana agroindustrial
 AGROSearch | Recrutamento para o Agronegócio,GLOBAL_OPPORTUNITY,0.55,agrosearch | recrutamento para o agronegócio
 AHU Technologies Pvt Ltd,GLOBAL_OPPORTUNITY,0.55,ahu pvt
+AI Academy,GLOBAL_TECH,0.75,ai academy
 AI CONSULT,BRAZIL_CONFIRMED,0.85,ai consult
 AI Futures,GLOBAL_TECH,0.75,ai futures
 AI Spaces LLC,GLOBAL_OPPORTUNITY,0.55,ai spaces
@@ -123,6 +130,7 @@ AI/R,GLOBAL_OPPORTUNITY,0.55,ai/r
 AI/R Everymind,GLOBAL_TECH,0.75,ai/r everymind
 AI/R Invillia,GLOBAL_TECH,0.75,ai/r invillia
 AI71,GLOBAL_TECH,0.75,ai71
+AIESEC,GLOBAL_TECH,0.75,aiesec
 AILY LABS,GLOBAL_OPPORTUNITY,0.55,aily labs
 AIMS International,GLOBAL_OPPORTUNITY,0.55,aims international
 AIMS International Ukraine,EUROPE_CONFIRMED,0.85,aims international ukraine
@@ -156,7 +164,7 @@ AML Reputacional,LANGUAGE_PORTUGUESE_MARKET,0.65,aml reputacional
 AMM Enterprise GmbH,GLOBAL_OPPORTUNITY,0.55,amm enterprise
 AMM Group,GLOBAL_OPPORTUNITY,0.55,amm
 AMP Digital Performance,GLOBAL_TECH,0.75,amp performance
-AMS,GLOBAL_OPPORTUNITY,0.55,ams
+AMS,LOW_VALUE_UNRESOLVED,0.1,ams
 AMVA GLOBAL TECHNOLOGIES PVT LTD,GLOBAL_TECH,0.75,amva pvt
 AMX CONTENIDO / CMI,NEEDS_COMPANY_MAPPING,0.4,amx contenido / cmi
 ANBIMA,BRAZIL_CONFIRMED,0.85,anbima
@@ -165,7 +173,6 @@ ANTTECHS,GLOBAL_OPPORTUNITY,0.55,anttechs
 ANWB,NEEDS_COMPANY_MAPPING,0.4,anwb
 ANYMARKET HUB,GLOBAL_OPPORTUNITY,0.55,anymarket hub
 ANZ Talent Hub,GLOBAL_OPPORTUNITY,0.55,anz talent hub
-APAA - Associação Paulista dos Amigos da Arte,LANGUAGE_PORTUGUESE_MARKET,0.65,apaa - associação paulista dos amigos da arte
 APGAR,LATAM_USD_CONFIRMED,0.85,apgar
 API Ágil,GLOBAL_OPPORTUNITY,0.55,api ágil
 APL - Administração de Pátios e Leilões,LANGUAGE_PORTUGUESE_MARKET,0.65,apl - administração de pátios e leilões
@@ -233,6 +240,7 @@ AVEDIAN,NEEDS_COMPANY_MAPPING,0.4,avedian
 AVirtual,GLOBAL_OPPORTUNITY,0.55,avirtual
 AWA Advogados,GLOBAL_OPPORTUNITY,0.55,awa advogados
 AWS User Group Passo Fundo,GLOBAL_TECH,0.9,aws user passo fundo
+AX6 Consultoria,GLOBAL_OPPORTUNITY,0.55,ax6
 AXA COLPATRIA,LATAM_USD_CONFIRMED,0.85,axa colpatria
 AXA Global Business Services (AXA GBS),NEEDS_COMPANY_MAPPING,0.4,axa business (axa gbs)
 AXA Konzern AG,GLOBAL_OPPORTUNITY,0.55,axa konzern
@@ -245,9 +253,9 @@ Aafje,GLOBAL_OPPORTUNITY,0.55,aafje
 Aarin,NEEDS_COMPANY_MAPPING,0.4,aarin
 Aays,NEEDS_COMPANY_MAPPING,0.4,aays
 Abalia,GLOBAL_OPPORTUNITY,0.55,abalia
+AbbVie,GLOBAL_OPPORTUNITY,0.55,abbvie
 Abbott,GLOBAL_OPPORTUNITY,0.55,abbott
 Abc Technology Group,BRAZIL_CONFIRMED,0.85,abc
-Abelha Rainha Cosméticos,GLOBAL_TECH,0.75,abelha rainha cosméticos
 Abercrombie & Fitch Co,NEEDS_COMPANY_MAPPING,0.4,abercrombie & fitch co
 Abesse Informatikai Tanácsadó Zrt,GLOBAL_OPPORTUNITY,0.55,abesse informatikai tanácsadó zrt
 Abitab S.A,BRAZIL_CONFIRMED,0.85,abitab
@@ -255,6 +263,7 @@ Abradi,NEEDS_COMPANY_MAPPING,0.4,abradi
 Absa Group,EUROPE_CONFIRMED,0.85,absa
 Absolute Composites,LATAM_USD_LIKELY,0.6,absolute composites
 AbsoluteLabs,GLOBAL_OPPORTUNITY,0.55,absolutelabs
+Abstracta Inc,LATAM_USD_CONFIRMED,0.85,abstracta
 Academia RH+,SPAIN_EU_LIKELY,0.6,academia rh+
 Academia do Dev,NEEDS_COMPANY_MAPPING,0.4,academia do dev
 Academy for Intercultural Dialogue and Competency,GLOBAL_OPPORTUNITY,0.55,academy for intercultural dialogue and competency
@@ -292,6 +301,7 @@ Achs Seguro Laboral,NEEDS_COMPANY_MAPPING,0.4,achs seguro laboral
 Aché Laboratórios Farmacêuticos,LANGUAGE_PORTUGUESE_MARKET,0.65,aché laboratórios farmacêuticos
 Acid Labs,GLOBAL_OPPORTUNITY,0.55,acid labs
 Acir Administradora,LANGUAGE_PORTUGUESE_MARKET,0.65,acir administradora
+Acklen Avenue,GLOBAL_OPPORTUNITY,0.55,acklen avenue
 Acnovate Corporation,US_CANADA_CONFIRMED,0.85,acnovate
 Acolad Group,GLOBAL_OPPORTUNITY,0.55,acolad
 Acolad group,GLOBAL_OPPORTUNITY,0.55,acolad
@@ -312,7 +322,7 @@ Adastra,US_CANADA_LIKELY,0.6,adastra
 Adata.kz,GLOBAL_TECH,0.75,adata.kz
 Addepto,NEEDS_COMPANY_MAPPING,0.4,addepto
 Addi,GLOBAL_OPPORTUNITY,0.55,addi
-Addvisor Group,GLOBAL_OPPORTUNITY,0.55,addvisor
+Addvisor Group,GLOBAL_OPPORTUNITY,0.72,addvisor
 Adecco,GLOBAL_STAFFING,0.9,adecco
 Adecco Permanent Recruitment,GLOBAL_STAFFING,0.9,adecco permanent recruitment
 Ademicon,NEEDS_COMPANY_MAPPING,0.4,ademicon
@@ -328,7 +338,7 @@ Administrativando Abogados,LANGUAGE_PORTUGUESE_MARKET,0.65,administrativando abo
 Admita Recursos Humanos,BRAZIL_CONFIRMED,0.85,admita recursos humanos
 Adobe,GLOBAL_TECH,0.9,adobe
 Advance Auto Parts,NEEDS_COMPANY_MAPPING,0.4,advance auto parts
-Advance Auto Parts India (India Innovation Center),GLOBAL_OPPORTUNITY,0.55,advance auto parts india (india innovation center)
+Advance Auto Parts India,GLOBAL_OPPORTUNITY,0.55,advance auto parts india
 Advancing Analytics,GLOBAL_TECH,0.75,advancing analytics
 Advantest,NEEDS_COMPANY_MAPPING,0.4,advantest
 Advice Consulting,GLOBAL_CONSULTING,0.9,advice
@@ -338,7 +348,7 @@ Advisor IT Services,GLOBAL_CONSULTING,0.9,advisor it
 Adyen,EUROPE_CONFIRMED,0.95,adyen
 Adylog S.A.S,NEEDS_COMPANY_MAPPING,0.4,adylog
 Adão Imóveis,NEEDS_COMPANY_MAPPING,0.4,adão imóveis
-Aegea Saneamento,LANGUAGE_PORTUGUESE_MARKET,0.72,aegea saneamento
+Aegea Saneamento,NEEDS_COMPANY_MAPPING,0.4,aegea saneamento
 Aegro,NEEDS_COMPANY_MAPPING,0.4,aegro
 Aerospace,NEEDS_COMPANY_MAPPING,0.4,aerospace
 Affinity,NEEDS_COMPANY_MAPPING,0.4,affinity
@@ -350,12 +360,9 @@ AgSUS,BRAZIL_CONFIRMED,0.85,agsus
 Agape Group,LANGUAGE_PORTUGUESE_MARKET,0.65,agape
 Agencia Ontrade,BRAZIL_CONFIRMED,0.85,agencia ontrade
 Agency VA Colombia,LATAM_USD_CONFIRMED,0.85,agency va colombia
-Ageplan Engenharia e Construções,BRAZIL_CONFIRMED,0.85,ageplan engenharia e construções
 "Agero, Inc",GLOBAL_OPPORTUNITY,0.55,agero
-Aggreko,NEEDS_COMPANY_MAPPING,0.4,aggreko
 Agibank,NEEDS_COMPANY_MAPPING,0.4,agibank
 Agile Inc,NEEDS_COMPANY_MAPPING,0.4,agile
-Agile Lab,NEEDS_COMPANY_MAPPING,0.4,agile lab
 AgileEngine,LATAM_USD_CONFIRMED,0.95,agileengine
 AgileOne,GLOBAL_OPPORTUNITY,0.55,agileone
 AgileThought,GLOBAL_OPPORTUNITY,0.55,agilethought
@@ -380,6 +387,7 @@ Aiden,GLOBAL_TECH,0.75,aiden
 Aifha Infotech Solutions Pvt Ltd,GLOBAL_OPPORTUNITY,0.55,aifha infotech pvt
 Ailytics,GLOBAL_OPPORTUNITY,0.55,ailytics
 Aim Business,GLOBAL_OPPORTUNITY,0.55,aim business
+Air Arabia,GLOBAL_TECH,0.75,air arabia
 Air Liquide,GLOBAL_OPPORTUNITY,0.55,air liquide
 Airbnb,US_CANADA_CONFIRMED,0.9,airbnb
 Airbus,EUROPE_CONFIRMED,0.9,airbus
@@ -402,8 +410,6 @@ Akzio,GLOBAL_OPPORTUNITY,0.55,akzio
 AkzoNobel,NEEDS_COMPANY_MAPPING,0.4,akzonobel
 Al-Ateeq Software,GLOBAL_TECH,0.75,al-ateeq software
 Alabama Solutions,GLOBAL_OPPORTUNITY,0.55,alabama
-Alamo Direct: Wire and Cable Solutions,GLOBAL_OPPORTUNITY,0.55,alamo direct: wire and cable
-Alapai Global Holdings LLC,US_CANADA_CONFIRMED,0.85,alapai
 Albano Cozzuol S.A,LANGUAGE_PORTUGUESE_MARKET,0.65,albano cozzuol
 Albert Heijn,NEEDS_COMPANY_MAPPING,0.4,albert heijn
 Albireo Energy,GLOBAL_OPPORTUNITY,0.55,albireo energy
@@ -422,15 +428,16 @@ AlfaPeople,LATAM_USD_CONFIRMED,0.85,alfapeople
 Alfafam Management Consulting,GLOBAL_CONSULTING,0.9,alfafam management
 Algar,BRAZIL_CONFIRMED,0.85,algar
 Algar Telecom,LANGUAGE_PORTUGUESE_MARKET,0.65,algar telecom
+Algeiba,LATAM_USD_LIKELY,0.68,algeiba
 Algo,NEEDS_COMPANY_MAPPING,0.4,algo
 Algo-Hunt,GLOBAL_OPPORTUNITY,0.55,algo-hunt
 Algoworks,NEEDS_COMPANY_MAPPING,0.4,algoworks
 Alianzo,BRAZIL_CONFIRMED,0.85,alianzo
-Aliança Metalurgica S/A,GLOBAL_TECH,0.9,aliança metalurgica
 Aliare,LANGUAGE_PORTUGUESE_MARKET,0.65,aliare
 Aliaxis,GLOBAL_OPPORTUNITY,0.55,aliaxis
 Aliaxis Latam,LATAM_USD_CONFIRMED,0.85,aliaxis
 Alicorp,LATAM_USD_LIKELY,0.66,alicorp
+Alignerr,NEEDS_COMPANY_MAPPING,0.4,alignerr
 Alimentos Bloxom,NEEDS_COMPANY_MAPPING,0.4,alimentos bloxom
 "Alimentos Gourmet, S.A",LANGUAGE_PORTUGUESE_MARKET,0.65,alimentos gourmet
 Alimentos Trendy,LATAM_USD_CONFIRMED,0.85,alimentos trendy
@@ -483,7 +490,7 @@ AltoQi Tecnologia,GLOBAL_OPPORTUNITY,0.55,altoqi tecnologia
 Altus Engineering,NEEDS_COMPANY_MAPPING,0.4,altus engineering
 AlugaMais,GLOBAL_TECH,0.75,alugamais
 Alume,NEEDS_COMPANY_MAPPING,0.4,alume
-Alvarez & Marsal,GLOBAL_OPPORTUNITY,0.55,alvarez & marsal
+Alvarez & Marsal,BRAZIL_CONFIRMED,0.85,alvarez & marsal
 Alvea Soluciones Tecnológicas,GLOBAL_OPPORTUNITY,0.55,alvea soluciones tecnológicas
 Alvoar Lácteos,NEEDS_COMPANY_MAPPING,0.4,alvoar lácteos
 Always Fit Suplementos,NEEDS_COMPANY_MAPPING,0.4,always fit suplementos
@@ -492,10 +499,3 @@ AmSpec Group,NEEDS_COMPANY_MAPPING,0.4,amspec
 Amadeus Fire,SPAIN_EU_CONFIRMED,0.85,amadeus fire
 Amadeus Fire Group,SPAIN_EU_CONFIRMED,0.85,amadeus fire
 Amaggi,LANGUAGE_PORTUGUESE_MARKET,0.65,amaggi
-Amalga Group,GLOBAL_OPPORTUNITY,0.55,amalga
-Amanco Wavin,LANGUAGE_PORTUGUESE_MARKET,0.65,amanco wavin
-Amanda Figueira Ramos - Psicóloga CRP 08/39236,NEEDS_COMPANY_MAPPING,0.4,amanda figueira ramos - psicóloga crp 08/39236
-Amara NZero,NEEDS_COMPANY_MAPPING,0.4,amara nzero
-Amara NZero Brasil,BRAZIL_CONFIRMED,0.85,amara nzero
-Amaris Consulting,GLOBAL_CONSULTING,0.9,amaris
-Amaris Consulting | Part of Mantu,GLOBAL_CONSULTING,0.9,amaris | part of mantu

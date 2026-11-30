@@ -126,6 +126,33 @@ TOP_CAPS = {
     "FIRST_OUTREACH": 4, "LONG_CONNECTED": 2, "REACTIVATION": 1, "SPAIN_EU": 0,
 }
 
+# ── USD follow-up tiers (Operational Consistency V2) ───────────────────────
+# A large "follow-ups due" backlog is not a day of work. Tier by recency of
+# the last meaningful message and by process/soft-close state, so a quiet
+# process from 6 weeks ago outranks a 9-month-old dormant relationship.
+FOLLOWUP_NOW_MAX_DAYS = 90       # recent enough for a direct availability follow-up
+FOLLOWUP_MONTH_MAX_DAYS = 180    # still worth a follow-up this month
+FOLLOWUP_TIER_ADJ = {"FOLLOW_UP_NOW": 4, "THIS_MONTH": -4, "KEEP_WARM": -14}
+FOLLOWUP_TIER_LABEL = {
+    "FOLLOW_UP_NOW": "Follow up now (last message <=90d)",
+    "THIS_MONTH": "Follow up this month (91-180d)",
+    "KEEP_WARM": "Keep warm (>180d or dormant/soft-closed)",
+}
+FOLLOWUP_TIER_TAG = {"FOLLOW_UP_NOW": "fu_now", "THIS_MONTH": "fu_month", "KEEP_WARM": "keep_warm"}
+SOFT_CLOSED_STATES = {"SOFT_CLOSED_KEEP_WARM"}
+
+
+def followup_tier(days: int, state: str, lead_category: str) -> str:
+    """FOLLOW_UP_NOW / THIS_MONTH / KEEP_WARM for a USD follow-up row."""
+    lc = (lead_category or "").lower()
+    soft = state in SOFT_CLOSED_STATES or lc.startswith("dormant")
+    if days <= FOLLOWUP_NOW_MAX_DAYS and not (soft and days > 30):
+        return "FOLLOW_UP_NOW"
+    if days <= FOLLOWUP_MONTH_MAX_DAYS and not soft:
+        return "THIS_MONTH"
+    return "KEEP_WARM"
+
+
 RECRUITING_PERSONAS = {"Recruiter", "Talent Acquisition", "Sourcer"}
 HIRING_PERSONAS = {"Hiring Manager", "Engineering Manager"}
 DATA_LEADER_PERSONAS = {"Head of Data", "Data Engineering Manager", "Director"}
@@ -332,12 +359,12 @@ def load_manual_activity(path: Path = MANUAL_OUTREACH_LOG) -> pd.DataFrame:
     cols = ["date", "contact_name", "profile_url", "company", "message_type",
             "status", "last_reply_date", "next_action_date"]
     if not path.exists():
-        return pd.DataFrame(columns=cols + ["action_type", "identity", "action_date"])
+        return pd.DataFrame(columns=cols + ["action_type", "identity", "action_date", "action_id"])
     try:
         df = pd.read_csv(path, dtype=str, encoding="utf-8-sig", keep_default_na=False)
     except Exception as exc:  # pragma: no cover — defensive
         logger.warning(f"  daily_outreach: could not read manual log: {exc}")
-        return pd.DataFrame(columns=cols + ["action_type", "identity", "action_date"])
+        return pd.DataFrame(columns=cols + ["action_type", "identity", "action_date", "action_id"])
     for c in cols:
         if c not in df.columns:
             df[c] = ""
@@ -345,7 +372,7 @@ def load_manual_activity(path: Path = MANUAL_OUTREACH_LOG) -> pd.DataFrame:
     has_id = (df["contact_name"].str.strip() != "") | (df["profile_url"].str.strip() != "")
     df = df[has_id].copy()
     if df.empty:
-        return df.assign(action_type=[], identity=[], action_date=[])
+        return df.assign(action_type=[], identity=[], action_date=[], action_id=[])
     # message_type is the action; fall back to status for older rows.
     df["action_type"] = [
         _normalize_action_type(mt if _s(mt) else st)
@@ -353,7 +380,8 @@ def load_manual_activity(path: Path = MANUAL_OUTREACH_LOG) -> pd.DataFrame:
     ]
     df["identity"] = [identity_key(u, n, c) for u, n, c in zip(df["profile_url"], df["contact_name"], df["company"])]
     df["action_date"] = [(_d(x).isoformat() if _d(x) else "") for x in df["date"]]
-    df = df.drop_duplicates(subset=["identity", "action_date", "action_type"]).reset_index(drop=True)
+    df["action_id"] = [action_id(i, d, t) for i, d, t in zip(df["identity"], df["action_date"], df["action_type"])]
+    df = df.drop_duplicates(subset=["action_id"]).reset_index(drop=True)
     return df
 
 
@@ -375,6 +403,7 @@ def _manual_by_identity(manual: pd.DataFrame) -> dict:
             "date": r["action_date"],
             "next": (_d(r["next_action_date"]).isoformat() if _d(r["next_action_date"]) else ""),
             "types": types,
+            "aids": prev.get("aids", []) + [r.get("action_id", "")],
         }
     return out
 
@@ -574,9 +603,13 @@ def _lead_rows(lr: dict, crm_idx: dict, monthly: dict, inbound: dict, as_of: dat
             s = 50 + max(0, rps - 60) * 0.4 + (5 if usd_fit else 0) + (3 if persona in RECRUITING_PERSONAS else 0)
             if band in ("HISTORICAL",):
                 s -= 6
-            row["score"] = int(max(40, min(72, s)))
-            row["_tb"] = (rps, -days)
             lc = _s(r.get("lead_category")).replace("—", "-")
+            tier = followup_tier(days, state, lc)
+            row["fu_tier"] = tier
+            s += FOLLOWUP_TIER_ADJ[tier]
+            row["score"] = int(max(30, min(72, s)))
+            row["_tb"] = (rps, -days)
+            row["tags"].append(FOLLOWUP_TIER_TAG[tier])
             if state in ACTIVE_STATES or lc in ("Active Interview Pipeline", "Awaiting Recruiter Update"):
                 row["status"] = f"Earlier process went quiet ({days}d ago) - follow up"
             else:
@@ -584,7 +617,10 @@ def _lead_rows(lr: dict, crm_idx: dict, monthly: dict, inbound: dict, as_of: dat
             row["why"] = ("Valuable recruiter relationship with USD/remote fit"
                           + (f"; last signal: {intent.lower()}" if intent else "")
                           + (f"; last message {days}d ago" if days < 9999 else ""))
-            row["next"] = "Send a short availability follow-up"
+            if tier == "KEEP_WARM":
+                row["next"] = "Keep-warm note when convenient (old relationship — not urgent)"
+            else:
+                row["next"] = "Send a short availability follow-up"
             row["fu"] = (nad or as_of).isoformat()
             row["msg"] = follow_up_message(name, lang)
         elif cat == "REACTIVATION":
@@ -770,7 +806,8 @@ def _apply_manual(rows: list[dict], manual_idx: dict, as_of: date) -> None:
         if not m:
             continue
         r["ev"] = "manual"
-        r["manual"] = {"type": m["type"], "label": m["label"], "date": m["date"], "next": m["next"]}
+        r["manual"] = {"type": m["type"], "label": m["label"], "date": m["date"], "next": m["next"],
+                       "aids": [a for a in m.get("aids", []) if a]}
         types = set(m["types"])
         if "CLOSED_REJECTED" in types and m["type"] == "CLOSED_REJECTED":
             r["q"] = []
@@ -824,7 +861,8 @@ def _daily_plan(rows: list[dict], as_of: date) -> dict:
     urgent = sum(1 for r in rows if "REPLY_NOW" in r["q"])
     active_reply = sum(1 for r in rows if r["cat"] == "ACTIVE_PROCESS" and "they wrote last" in r["status"])
     active_wait = sum(1 for r in rows if r["cat"] == "ACTIVE_PROCESS" and "they wrote last" not in r["status"])
-    due_fu = sum(1 for r in rows if r["cat"] == "USD_FOLLOWUP" and r["fu"] and (_d(r["fu"]) or as_of) <= as_of)
+    due_fu = sum(1 for r in rows if r["cat"] == "USD_FOLLOWUP" and "fu_now" in r["tags"]
+                 and r["fu"] and (_d(r["fu"]) or as_of) <= as_of)
     first_pool = sum(1 for r in rows if r["cat"] in ("FIRST_OUTREACH", "LONG_CONNECTED") and r["score"] >= 50)
 
     active_target = max(2, min(5, active_reply + (1 if active_wait else 0)))
@@ -838,7 +876,7 @@ def _daily_plan(rows: list[dict], as_of: date) -> dict:
         {"label": "Active opportunity actions", "target": active_target,
          "why": f"{active_reply} active processes where they wrote last; {active_wait} awaiting their update (check in after ~5 days)."},
         {"label": "High-value USD follow-ups", "target": fu_target,
-         "why": f"{due_fu} USD-fit recruiter follow-ups are due."},
+         "why": f"{due_fu} USD-fit recruiter follow-ups are due now (last message <=90d); older ones are in the this-month / keep-warm backlog."},
         {"label": "First outreach to qualified recruiters/TA", "target": first_target,
          "why": (f"{first_pool} never-contacted contacts score ≥50. "
                  + ("Reduced to 3 because open replies/process steps need attention first." if heavy else "Default daily mix."))},
@@ -971,7 +1009,9 @@ KPI_DEFS = [
     ("urgent",          "Urgent Replies",                    lambda r, t: "urgent" in r["tags"] and "REPLY_NOW" in r["q"]),
     ("interview",       "Active Interview Actions",          lambda r, t: "interview" in r["tags"]),
     ("cv_salary_call",  "CV / Salary / Call Requests",       lambda r, t: "cv_salary_call" in r["tags"]),
-    ("followup_due",    "High-Value Follow-ups Due",         lambda r, t: "USD_FOLLOWUP" in r["q"] and _is_due(r, t)),
+    ("followup_due",    "USD Follow-ups Due Now",            lambda r, t: "USD_FOLLOWUP" in r["q"] and _is_due(r, t) and "fu_now" in r["tags"]),
+    ("followup_month",  "USD Follow-ups This Month",         lambda r, t: "USD_FOLLOWUP" in r["q"] and "fu_month" in r["tags"]),
+    ("keep_warm",       "Keep-Warm Follow-up Backlog",       lambda r, t: "USD_FOLLOWUP" in r["q"] and "keep_warm" in r["tags"]),
     ("nc_recruiter",    "Never-Contacted Recruiters",        lambda r, t: "nc_recruiter" in r["tags"]),
     ("nc_ta",           "Never-Contacted Talent Acquisition", lambda r, t: "nc_ta" in r["tags"]),
     ("high_fit_usd",    "High-Fit USD Leads (actionable)",   lambda r, t: "high_fit_usd" in r["tags"] and bool(r["q"])),
@@ -981,9 +1021,119 @@ KPI_DEFS = [
 ]
 
 
+# ── Operational Consistency V2 helpers ─────────────────────────────────────
+
+# Actions I performed (count toward "completed"); recruiter-side events such
+# as RECRUITER_REPLIED / CV_REQUESTED are outcomes, not completed actions.
+COMPLETED_ACTION_TYPES = {
+    "FIRST_MESSAGE", "FOLLOW_UP", "CV_SUBMITTED", "INTERVIEW_COMPLETED",
+    "CONNECTION_SENT", "OTHER",
+}
+
+NMR_LOW_PRIORITY_SEGMENTS = BLOCKED_SEGMENTS | {"LOW_PRIORITY_COURTESY", "LOW_FIT_LOCATION_BLOCKED"}
+NMR_ACTIVE_SEGMENTS = {"ACTIVE_PROCESS_NEEDS_REPLY", "INBOUND_OPPORTUNITY_NEEDS_REPLY"}
+
+
+def action_id(identity: str, action_date: str, action_type: str) -> str:
+    """Stable manual-activity ID: contact short id | ISO date | action type.
+    The browser builds the identical string (row id | date | type), so draft
+    ticks already present in the private log are never exported twice."""
+    if not identity:
+        return ""
+    return f"{_short_id(identity)}|{action_date or ''}|{action_type or 'OTHER'}"
+
+
+def report_as_of(payload: dict) -> date:
+    """Queues are evaluated as of the snapshot date (reproducible: Action Plan,
+    Weekly Diagnosis and Daily Outreach all see the same 'today')."""
+    meta = payload.get("meta") or {}
+    return _d(meta.get("report_date")) or date.today()
+
+
+def _truthy_nmr(r: dict) -> bool:
+    return _b(r.get("needs_my_response"))
+
+
+def build_reply_triage(lr: dict, rows: list[dict], kpis: dict, queues: dict, usd: dict) -> dict:
+    """Single authoritative split of the raw 'Needs My Response' population
+    into operational tiers (the four reply tiers always sum to the raw count),
+    plus the queue-level counts every summary must quote."""
+    by_key = {r["_key"]: r for r in rows}
+    tiers = Counter()
+    for r in (lr.get("top_reactivation_contacts") or []):
+        if not _truthy_nmr(r):
+            continue
+        key = identity_key(r.get("other_person_profile_url"), r.get("other_person_name"), r.get("company_clean"))
+        row = by_key.get(key)
+        q = set(row["q"]) if row else set()
+        seg = _s(r.get("response_queue_segment"))
+        timing = _s(r.get("recommended_response_timing"))
+        if "REPLY_NOW" in q:
+            tiers["urgent_replies"] += 1
+        elif "ACTIVE_PROCESS" in q or (seg in NMR_ACTIVE_SEGMENTS and not _lead_blocked(r)):
+            tiers["active_process_actions"] += 1
+        elif _lead_blocked(r) or seg in NMR_LOW_PRIORITY_SEGMENTS or timing == "NO_ACTION_NEEDED":
+            tiers["courtesy_low_priority"] += 1
+        else:
+            tiers["nonurgent_reply_obligations"] += 1
+    raw = sum(tiers.values())
+    crm_due = (usd.get("summary") or {}).get("followups_due")
+    return {
+        "raw_needs_my_response": raw,
+        "needs_my_response_confirmed": lr.get("needs_my_response_confirmed"),
+        "needs_my_response_likely": lr.get("needs_my_response_likely"),
+        "urgent_replies": tiers["urgent_replies"],
+        "active_process_actions": tiers["active_process_actions"],
+        "nonurgent_reply_obligations": tiers["nonurgent_reply_obligations"],
+        "courtesy_low_priority": tiers["courtesy_low_priority"],
+        "actionable_reply_obligations": (tiers["urgent_replies"] + tiers["active_process_actions"]
+                                         + tiers["nonurgent_reply_obligations"]),
+        "urgent_replies_queue": (queues.get("REPLY_NOW") or {}).get("count", 0),
+        "active_process_queue": (queues.get("ACTIVE_PROCESS") or {}).get("count", 0),
+        "high_value_followups_due": (kpis.get("followup_due") or {}).get("count", 0),
+        "followups_this_month": (kpis.get("followup_month") or {}).get("count", 0),
+        "keep_warm_followup_backlog": (kpis.get("keep_warm") or {}).get("count", 0),
+        "reactivation_due": (kpis.get("reactivation_due") or {}).get("count", 0),
+        "usd_crm_followups_due_backlog": crm_due,
+        "definitions": {
+            "urgent_replies": "Owe a reply today (recency-aware triage) — same population as Daily Outreach 'Urgent Replies'.",
+            "active_process_actions": "Reply obligations inside a live CV/interview/inbound process.",
+            "nonurgent_reply_obligations": "Real but not time-critical replies — clear during the week.",
+            "courtesy_low_priority": "Courtesy acknowledgements, location-blocked or closed threads — research only, not tasks.",
+            "raw_needs_my_response": "Raw population where the other person spoke last; kept for research, never quoted as 'urgent'.",
+        },
+    }
+
+
+def build_followup_triage(rows: list[dict], as_of: date, usd: dict) -> dict:
+    """Manageable daily follow-up queue vs the broader backlog."""
+    fu = [r for r in rows if "USD_FOLLOWUP" in r["q"]]
+    tiers = Counter(r.get("fu_tier") or "FOLLOW_UP_NOW" for r in fu)
+    due_now = [r for r in fu if (r.get("fu_tier") or "FOLLOW_UP_NOW") == "FOLLOW_UP_NOW" and _is_due(r, as_of)]
+    return {
+        "usd_followup_queue_total": len(fu),
+        "by_tier": {k: tiers.get(k, 0) for k in FOLLOWUP_TIER_LABEL},
+        "tier_labels": FOLLOWUP_TIER_LABEL,
+        "follow_up_now_due": len(due_now),
+        "recommended_daily_followups": min(3, len(due_now)),
+        "usd_crm_followups_due_backlog": (usd.get("summary") or {}).get("followups_due"),
+        "note": ("The USD CRM backlog counts every historically-due follow-up; only 'Follow up now' "
+                 "rows are daily work. Keep-warm rows are old or soft-closed relationships."),
+    }
+
+
+def operational_triage(payload: dict, as_of: date | None = None) -> dict:
+    """Reply/follow-up triage for Action Plan & Weekly Diagnosis — computed by
+    the exact same engine (and manual log) that builds the Daily Outreach page."""
+    out = build_daily_outreach(payload, load_manual_activity(), as_of=as_of)
+    if not out.get("available"):
+        return {}
+    return dict(out["reply_triage"]) | {"followup_triage": out["followup_triage"]}
+
+
 def build_daily_outreach(payload: dict, manual: pd.DataFrame | None = None,
                          as_of: date | None = None, manual_confirmed_count: int = 0) -> dict:
-    as_of = as_of or date.today()
+    as_of = as_of or report_as_of(payload)
     lr = payload.get("lead_reactivation") or {}
     un = payload.get("untapped_network") or {}
     usd = payload.get("usd_contract_crm") or {}
@@ -1022,7 +1172,8 @@ def build_daily_outreach(payload: dict, manual: pd.DataFrame | None = None,
     completed_today = completed_week = 0
     if not manual.empty:
         ws = _week_start(as_of)
-        for d in (_d(x) for x in manual["action_date"]):
+        mine = manual[manual["action_type"].isin(COMPLETED_ACTION_TYPES)]
+        for d in (_d(x) for x in mine["action_date"]):
             if d == as_of:
                 completed_today += 1
             if d and ws <= d <= as_of:
@@ -1039,11 +1190,14 @@ def build_daily_outreach(payload: dict, manual: pd.DataFrame | None = None,
         "completed_today": completed_today if not manual.empty else None,
         "completed_this_week": completed_week if not manual.empty else None,
         "usd_share_of_queue_pct": round(100 * sum(1 for r in rows if r["cat"] != "SPAIN_EU") / max(1, len(rows)), 1),
+        "logged_action_ids": int(manual["action_id"].nunique()) if "action_id" in manual.columns and not manual.empty else 0,
     }
+    reply_triage = build_reply_triage(lr, rows, kpis, queues, usd)
+    followups = build_followup_triage(rows, as_of, usd)
 
     public_cols = ["id", "name", "company", "role", "persona", "market", "url", "q", "cat", "tags",
                    "src", "score", "status", "why", "last", "last_label", "next", "fu", "msg",
-                   "lang", "usd", "ev", "days_conn", "fu_rule", "manual", "top_rank"]
+                   "lang", "usd", "ev", "days_conn", "fu_rule", "fu_tier", "manual", "top_rank"]
 
     def _pub(r):
         return {k: r[k] for k in public_cols if k in r and r[k] not in (None, "", [])} | {"q": r["q"], "score": r["score"], "tags": r["tags"]}
@@ -1054,6 +1208,8 @@ def build_daily_outreach(payload: dict, manual: pd.DataFrame | None = None,
         "as_of_date": as_of.isoformat(),
         "report_date": (payload.get("meta") or {}).get("report_date", ""),
         "summary": summary,
+        "reply_triage": reply_triage,
+        "followup_triage": followups,
         "kpis": kpis,
         "queues": queues,
         "queue_order": [q for q, _ in QUEUES],

@@ -1,5 +1,6 @@
 ﻿rule,message
 new_connections_above_target,Connection growth is above weekly pace. Keep quality control.
+multi_week_baseline_period,"Because this is a baseline catch-up period, use weekly pace instead of raw total."
 europe_share_below_5,Advisory: LATAM/USD allocation is healthy. Optionally add a small Spain/EU exploratory block for 2027 positioning — do not reduce LATAM/USD focus.
-needs_my_response_high,Reply queue is becoming a bottleneck. Clear Needs My Response before adding more new contacts.
+needs_my_response_high,"Reply queue: 3 urgent + 1 active-process replies today, 46 non-urgent obligations to clear this week (42 courtesy/low-priority threads are not tasks). Keep new connection requests selective until these are cleared."
 classification_backlog_increased,Keep the 90/10 outreach strategy. Spend Sunday mapping the top new unresolved companies before planning next week.

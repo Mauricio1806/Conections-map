@@ -1,201 +1,201 @@
 ﻿company_clean,count,avg_priority,top_persona,top_market
-Itaú Unibanco,84,33.5,Other,BRAZIL
-Hays,82,23.7,Other,UNKNOWN
-Capgemini,66,33.3,Other,UNKNOWN
-Michael Page,63,27.1,Other,UNKNOWN
-Deloitte,60,31.2,Other,UNKNOWN
-GE Vernova,60,20.5,Other,UNKNOWN
-SENAI CIMATEC,57,13.8,Other,UNKNOWN
-IBM,54,32.6,Other,UNKNOWN
-NTT DATA Europe & Latam,52,62.7,Other,LATAM_USD
-Databricks,50,58.7,Other,US_CANADA_NEARSHORE
-EY,48,32.5,Other,UNKNOWN
-Tata Consultancy Services,47,29.2,Other,UNKNOWN
-Bradesco,46,35.4,Other,BRAZIL
-Grupo Boticário,45,22.5,Other,UNKNOWN
-Globant,44,31.6,Other,UNKNOWN
-Randstad Brasil,41,25.6,Other,BRAZIL
-iFood,39,31.1,Other,BRAZIL
-Larco Petróleo,38,13.8,Other,UNKNOWN
-Accenture,38,26.1,Other,UNKNOWN
-CI&T,35,23.6,Other,UNKNOWN
-GFT Technologies,30,42.9,Other,UNKNOWN
-act digital,29,28.2,Other,UNKNOWN
-Zup Innovation,27,40.0,Other,BRAZIL
-AB InBev,26,26.4,Data Engineer,UNKNOWN
-LM Soluções de Mobilidade,26,14.5,Other,UNKNOWN
-GE Renewable Energy,26,15.5,Other,UNKNOWN
-TELUS Digital,24,28.8,Other,UNKNOWN
+Itaú Unibanco,83,33.3,Other,BRAZIL
+Hays,82,23.5,Other,UNKNOWN
+Michael Page,70,27.0,Other,UNKNOWN
+Capgemini,67,33.1,Other,UNKNOWN
+Deloitte,64,31.4,Other,UNKNOWN
+IBM,62,35.1,Other,UNKNOWN
+GE Vernova,61,20.3,Other,UNKNOWN
+SENAI CIMATEC,58,13.9,Other,UNKNOWN
+EY,56,32.2,Other,UNKNOWN
+NTT DATA Europe & Latam,52,63.1,Other,LATAM_USD
+Databricks,50,58.3,Other,US_CANADA_NEARSHORE
+Tata Consultancy Services,47,28.7,Other,UNKNOWN
+Globant,47,32.1,Other,UNKNOWN
+Bradesco,46,33.4,Other,BRAZIL
+Grupo Boticário,43,22.3,Other,UNKNOWN
+Randstad Brasil,40,25.7,Other,BRAZIL
+Accenture,40,27.5,Other,UNKNOWN
+iFood,39,30.6,Other,BRAZIL
+Larco Petróleo,37,13.7,Other,UNKNOWN
+CI&T,35,22.8,Other,UNKNOWN
+act digital,29,27.8,Other,UNKNOWN
+GFT Technologies,29,43.6,Other,UNKNOWN
+Zup Innovation,28,39.0,Other,BRAZIL
+AB InBev,26,26.0,Data Engineer,UNKNOWN
+GE Renewable Energy,25,15.8,Other,UNKNOWN
+LM Soluções de Mobilidade,25,14.3,Other,UNKNOWN
+SAP,24,45.0,Other,EUROPE
+TOTVS,24,28.6,Other,BRAZIL
 Ford Motor Company,24,11.8,Other,UNKNOWN
-TOTVS,24,28.8,Other,BRAZIL
-Indicium AI,23,34.8,Other,BRAZIL
-EPAM Systems,23,44.5,Talent Acquisition,UNKNOWN
-SAP,22,45.0,Other,EUROPE
-Adecco,22,28.0,Consultant,UNKNOWN
-Serasa Experian,22,28.2,Other,UNKNOWN
-Amazon,21,57.5,Other,US_CANADA_NEARSHORE
-Mercado Livre,21,25.9,Other,UNKNOWN
-Accenture Brasil,21,40.5,Other,BRAZIL
-Nubank,21,34.7,Data Engineer,BRAZIL
-Globo,20,19.8,Other,UNKNOWN
-Amazon Web Services (AWS),20,43.2,Other,US_CANADA_NEARSHORE
-LHH,19,32.9,Consultant,UNKNOWN
+TELUS Digital,24,28.8,Other,UNKNOWN
+EPAM Systems,24,44.9,Talent Acquisition,UNKNOWN
+Amazon,23,58.0,Other,US_CANADA_NEARSHORE
+Serasa Experian,22,27.3,Other,UNKNOWN
+Nubank,22,34.8,Data Engineer,BRAZIL
+Accenture Brasil,22,39.5,Other,BRAZIL
+Adecco,22,29.4,Consultant,UNKNOWN
+Indicium AI,21,34.9,Other,BRAZIL
+Mercado Livre,21,26.9,Other,UNKNOWN
+Globo,20,19.6,Other,UNKNOWN
+Amazon Web Services (AWS),20,43.0,Other,US_CANADA_NEARSHORE
+The Adecco Group,19,27.2,Consultant,UNKNOWN
+LHH,19,32.6,Consultant,UNKNOWN
+Korn Ferry,19,44.1,Recruiter,UNKNOWN
+Concentrix,19,53.2,Talent Acquisition,UNKNOWN
 Google,18,49.8,Other,US_CANADA_NEARSHORE
-Korn Ferry,18,40.8,Recruiter,UNKNOWN
-The Adecco Group,18,27.4,Consultant,UNKNOWN
-Artefact,17,29.1,Data Engineer,UNKNOWN
-Freelance,17,31.6,Recruiter,UNKNOWN
-K2 Partnering Solutions,17,42.7,Recruiter,UNKNOWN
-Microsoft,17,50.0,Other,US_CANADA_NEARSHORE
+Factored,18,28.1,Data Engineer,UNKNOWN
+Avanade,18,30.3,Data Engineer,UNKNOWN
+Freelance,18,32.6,Recruiter,UNKNOWN
+Artefact,17,28.9,Data Engineer,UNKNOWN
+Blip,17,21.4,Other,UNKNOWN
+K2 Partnering Solutions,17,42.4,Recruiter,UNKNOWN
+Qubika,17,36.1,Talent Acquisition,UNKNOWN
+Ambev Tech,17,38.1,HR,UNKNOWN
 Delivery Hero,17,50.2,Other,EUROPE
-Avanade,17,30.6,Data Engineer,UNKNOWN
-Factored,17,28.6,Data Engineer,UNKNOWN
-Blip,17,22.6,Other,UNKNOWN
-Coforge,16,42.9,Talent Acquisition,UNKNOWN
-BRQ Digital Solutions,16,35.2,Other,UNKNOWN
-Autônomo,16,20.0,Other,UNKNOWN
+Coforge,17,43.6,Talent Acquisition,UNKNOWN
+Stefanini Brasil,16,36.6,Other,BRAZIL
 Inter,16,25.4,Data Engineer,UNKNOWN
 Melt Group,16,16.6,Consultant,UNKNOWN
-Ambev Tech,16,39.8,HR,UNKNOWN
-Concentrix,16,53.4,Talent Acquisition,UNKNOWN
-Randstad,16,24.3,Other,UNKNOWN
-Stefanini Group,15,32.7,Other,UNKNOWN
-Qubika,15,34.4,Data Engineer,UNKNOWN
+AMS,16,37.4,Other,UNKNOWN
+Microsoft,16,50.5,Other,US_CANADA_NEARSHORE
+Citi,16,42.3,Recruiter,UNKNOWN
+BRQ Digital Solutions,16,34.5,Other,UNKNOWN
+Mercado Libre,15,29.7,Other,UNKNOWN
+Autônomo,15,22.7,Other,UNKNOWN
+QuintoAndar,15,25.7,Other,UNKNOWN
+Stefanini Group,15,32.2,Other,UNKNOWN
 Cognizant,15,41.8,Other,UNKNOWN
-Stefanini Brasil,15,36.1,Other,BRAZIL
-QuintoAndar,15,26.5,Other,UNKNOWN
-Goldwind,15,16.3,Other,UNKNOWN
-LM Mobilidade,14,14.3,Other,UNKNOWN
-Thoughtworks,14,31.7,Other,UNKNOWN
-NTConsult,14,27.7,Other,UNKNOWN
-Citi,14,41.6,Recruiter,UNKNOWN
-PRINCIPIA,14,11.9,Other,UNKNOWN
-Stone,14,31.0,Data Engineer,BRAZIL
-YER Deutschland,13,39.2,Consultant,EUROPE
-AMS,13,37.8,Other,UNKNOWN
-Mercado Libre,13,29.5,Other,UNKNOWN
+LM Mobilidade,15,14.1,Other,UNKNOWN
+Randstad,15,24.7,Other,UNKNOWN
+Stone,15,31.1,Data Engineer,BRAZIL
+Goldwind,14,16.7,Other,UNKNOWN
+Thoughtworks,14,31.1,Other,UNKNOWN
+PRINCIPIA,14,11.7,Other,UNKNOWN
+NTConsult,14,28.9,Other,UNKNOWN
+Praxis,14,32.7,Other,UNKNOWN
+Infotree Global Solutions,13,48.1,Recruiter,UNKNOWN
+Santander Brasil,13,25.8,Other,BRAZIL
+Amaris Consulting,13,46.5,Talent Acquisition,UNKNOWN
 Semantix,13,36.8,Other,BRAZIL
-Santander Brasil,13,26.5,Other,BRAZIL
-Amaris Consulting,13,47.3,Talent Acquisition,UNKNOWN
-Praxis,13,32.2,Other,UNKNOWN
-Keyrus,12,33.2,Talent Acquisition,UNKNOWN
-Arco Educação,12,34.8,Other,UNKNOWN
-XP Inc,12,33.8,Data Engineer,BRAZIL
+Solvo Global,13,44.7,Talent Acquisition,UNKNOWN
+YER Deutschland,13,39.2,Consultant,EUROPE
+NTT DATA,13,44.2,Data Engineer,UNKNOWN
+BTG Pactual,13,42.0,Director,BRAZIL
+Arco Educação,12,34.5,Other,UNKNOWN
 NTT DATA Business Solutions,12,42.0,Other,UNKNOWN
-BTG Pactual,12,43.5,Director,BRAZIL
-NTT DATA,12,43.5,Data Engineer,UNKNOWN
-Solvo Global,12,45.3,Talent Acquisition,UNKNOWN
 Capitani Group,12,21.4,Other,UNKNOWN
-DIS AG,11,20.3,Other,UNKNOWN
-Cadastra,11,26.7,Data Analyst,UNKNOWN
-Sutherland,11,47.2,Talent Acquisition,UNKNOWN
-Banco Itaú,11,35.7,Other,BRAZIL
-Minsait,11,46.4,Other,SPAIN_EU
-PetroReconcavo,11,13.5,Other,UNKNOWN
-Teleperformance,11,26.1,Other,UNKNOWN
-Infotree Global Solutions,11,47.2,Recruiter,UNKNOWN
-Sicredi,11,15.1,Other,UNKNOWN
-BASF,11,38.5,Talent Acquisition,UNKNOWN
-Infosys,11,33.0,Other,UNKNOWN
-Global Group,11,11.7,Other,UNKNOWN
+Keyrus,12,33.2,Talent Acquisition,UNKNOWN
+XP Inc,12,33.6,Data Engineer,BRAZIL
+Infosys,12,33.6,Other,UNKNOWN
+DXC Technology,12,58.0,Talent Acquisition,UNKNOWN
+TP,12,26.2,Other,UNKNOWN
+DataArt,11,53.8,Recruiter,UNKNOWN
+Sicredi,11,14.4,Other,UNKNOWN
+Cadastra,11,26.4,Data Analyst,UNKNOWN
+Teleperformance,11,25.3,Other,UNKNOWN
+Nava | Tech for Business,11,51.0,Recruiter,UNKNOWN
+Minsait,11,45.3,Other,SPAIN_EU
+PicPay,11,27.4,Other,UNKNOWN
+Global Group,11,12.6,Other,UNKNOWN
+Oracle,11,35.7,Other,UNKNOWN
+BASF,11,37.7,Talent Acquisition,UNKNOWN
 Lojas Renner S.A,11,26.2,Other,UNKNOWN
-Oracle,11,37.0,Other,UNKNOWN
-PicPay,11,28.1,Other,UNKNOWN
-TP,11,26.8,Other,UNKNOWN
-Compass UOL,10,22.2,Data Engineer,UNKNOWN
-Shopee,10,18.8,Other,UNKNOWN
-delaware Brasil,10,32.5,Other,BRAZIL
-Softtek,10,37.6,Talent Acquisition,UNKNOWN
-DBC Company,10,21.5,Other,UNKNOWN
-Continental,10,9.1,Other,UNKNOWN
-CWI Software,10,41.4,Recruiter,UNKNOWN
-Nava | Tech for Business,10,50.7,Recruiter,UNKNOWN
-Robert Walters,10,23.8,Consultant,UNKNOWN
-Profesional independiente,10,28.8,Recruiter,UNKNOWN
-Radix,10,23.4,Data Engineer,UNKNOWN
+Banco Itaú,11,35.4,Other,BRAZIL
+DIS AG,11,20.3,Other,UNKNOWN
+Sutherland,11,45.8,Talent Acquisition,UNKNOWN
 Leidos,10,39.0,Talent Acquisition,UNKNOWN
-Insi,10,24.7,Other,UNKNOWN
-Indra,10,58.1,Talent Acquisition,SPAIN_EU
+Continental,10,9.1,Other,UNKNOWN
 Velozient,10,35.8,Other,UNKNOWN
-Siemens Energy,9,40.1,Other,EUROPE
-SysMap Solutions,9,24.9,Other,UNKNOWN
-NAVA - Technology for Business,9,40.2,HR,UNKNOWN
-Wipro,9,53.1,Talent Acquisition,UNKNOWN
-Aliare,9,23.4,Other,UNKNOWN
-E-Solutions,9,56.7,Recruiter,UNKNOWN
-BYD Auto Brasil,9,17.8,Other,BRAZIL
-Snowflake,9,50.3,Other,US_CANADA_NEARSHORE
-Gi Group,9,25.0,Other,UNKNOWN
-SGF Global,9,36.9,Recruiter,UNKNOWN
-Cielo,9,24.0,Other,UNKNOWN
-EloGroup,9,26.0,Data Engineer,UNKNOWN
-Self-employed,9,21.7,Other,UNKNOWN
-Enterprise Solutions from Michael Page,9,48.9,Talent Acquisition,UNKNOWN
-Nortal,9,29.1,Other,UNKNOWN
-banco BV,9,23.0,Other,UNKNOWN
-Akkodis,9,39.4,Talent Acquisition,UNKNOWN
-DataArt,9,52.3,Recruiter,UNKNOWN
-Athyna,9,39.4,Talent Acquisition,UNKNOWN
-Zallpy Digital,9,28.9,Other,UNKNOWN
+Insi,10,26.4,Other,UNKNOWN
+BYD Auto Brasil,10,17.9,Other,BRAZIL
+delaware Brasil,10,32.5,Other,BRAZIL
+Radix,10,22.6,Data Engineer,UNKNOWN
+CWI Software,10,41.4,Recruiter,UNKNOWN
+Shopee,10,20.9,Other,UNKNOWN
+Robert Walters,10,23.5,Consultant,UNKNOWN
+Softtek,10,36.9,Talent Acquisition,UNKNOWN
+Compass UOL,10,21.9,Data Engineer,UNKNOWN
+DBC Company,10,21.5,Other,UNKNOWN
+HCLTech,9,51.6,Recruiter,UNKNOWN
 Asaas,9,24.3,Other,UNKNOWN
-AI/R,8,32.1,Other,UNKNOWN
-NTT DATA Europe & LATAM,8,68.2,Talent Acquisition,LATAM_USD
-Babbel,8,31.5,Hiring Manager,UNKNOWN
-Vivo (Telefônica Brasil),8,36.4,Other,BRAZIL
-DB,8,20.6,Data Engineer,UNKNOWN
-Natura,8,24.0,Other,UNKNOWN
-SulAmérica,8,18.1,Other,UNKNOWN
-HCLTech,8,50.1,Other,UNKNOWN
-Neoenergia,8,17.2,Other,UNKNOWN
-DXC Technology,8,55.8,Recruiter,UNKNOWN
-KWS Group,8,24.5,Other,UNKNOWN
-Construtora Tenda,8,20.9,Other,UNKNOWN
-Flink,8,34.6,Director,UNKNOWN
-Vale,8,34.0,Other,BRAZIL
+Athyna,9,39.4,Talent Acquisition,UNKNOWN
+EloGroup,9,25.1,Data Engineer,UNKNOWN
+Enterprise Solutions from Michael Page,9,48.2,Talent Acquisition,UNKNOWN
+Randstad Enterprise,9,39.4,Recruiter,UNKNOWN
+Self-employed,9,22.1,Other,UNKNOWN
+Inetum,9,41.4,Talent Acquisition,UNKNOWN
+NAVA - Technology for Business,9,40.2,HR,UNKNOWN
+Aliare,9,23.4,Other,UNKNOWN
+Snowflake,9,50.3,Other,US_CANADA_NEARSHORE
+NTT DATA Europe & LATAM,9,66.6,Other,LATAM_USD
+PetroReconcavo,9,14.3,Other,UNKNOWN
+Siemens Energy,9,40.1,Other,EUROPE
+banco BV,9,23.0,Other,UNKNOWN
+Wipro,9,52.8,Talent Acquisition,UNKNOWN
+Neoenergia,9,18.0,Other,UNKNOWN
+Nortal,9,29.1,Other,UNKNOWN
+Vivo (Telefônica Brasil),9,38.0,Other,BRAZIL
+PwC,9,42.1,Talent Acquisition,UNKNOWN
+Zallpy Digital,9,28.9,Other,UNKNOWN
+Cielo,9,24.0,Other,UNKNOWN
+Akkodis,9,38.8,Talent Acquisition,UNKNOWN
+E-Solutions,9,56.7,Recruiter,UNKNOWN
+Profesional independiente,9,25.8,Other,UNKNOWN
+Contabilizei,8,32.6,Other,BRAZIL
+Datum,8,19.2,Other,UNKNOWN
+Kuehne+Nagel,8,26.2,Other,UNKNOWN
+Vale,8,33.0,Other,BRAZIL
+Natura,8,22.1,Other,UNKNOWN
+Decision,8,39.0,Recruiter,UNKNOWN
+SulAmérica,8,16.0,Other,UNKNOWN
+Hire With Near,8,38.5,Sourcer,UNKNOWN
+Andersen Lab,8,44.8,Recruiter,UNKNOWN
+Gi Group,8,24.6,Other,UNKNOWN
 Ascendion,8,52.5,Talent Acquisition,UNKNOWN
-Contabilizei,8,35.1,Other,BRAZIL
-Randstad Enterprise,8,41.2,Recruiter,UNKNOWN
-Decision,8,39.5,Recruiter,UNKNOWN
-Randstad Uruguay,8,45.9,Other,LATAM_USD
-PwC,8,38.4,Talent Acquisition,UNKNOWN
-Inetum,8,44.0,Talent Acquisition,UNKNOWN
-TIM Brasil,7,29.1,Other,BRAZIL
-Walmart Chile,7,43.4,Other,LATAM_USD
-Aubay Portugal,7,50.9,Data Engineer,SPAIN_EU
-Strider,7,32.3,Recruiter,UNKNOWN
-TIVIT,7,30.4,Other,UNKNOWN
-Bull IT Services,7,51.7,Recruiter,UNKNOWN
-NUMEN,7,26.7,Other,UNKNOWN
-Dasa,7,26.7,HR,UNKNOWN
-Kairós Digital Solutions S.L,7,30.0,Other,UNKNOWN
-Sodexo,7,12.4,Other,UNKNOWN
-Truelogic Software,7,47.3,Talent Acquisition,UNKNOWN
-Self Employed,7,23.4,Other,UNKNOWN
-Sigma Software Group,7,41.3,Recruiter,UNKNOWN
-Andersen Lab,7,44.0,Recruiter,UNKNOWN
-GFT Technologies Brasil,7,44.3,Other,BRAZIL
-Confidential,7,24.4,Data Engineer,UNKNOWN
-Capco,7,28.6,Data Engineer,UNKNOWN
-Unosquare,7,72.9,Talent Acquisition,LATAM_USD
-F1RST Digital Services,7,20.1,Other,UNKNOWN
-Ford Brasil,7,18.3,Other,BRAZIL
-Uber,7,35.1,Recruiter,UNKNOWN
+Indra,8,54.0,Other,SPAIN_EU
+Construtora Tenda,8,20.9,Other,UNKNOWN
+DB,8,21.0,Data Engineer,UNKNOWN
+Babbel,8,31.5,Hiring Manager,UNKNOWN
+Koch,8,39.5,Recruiter,UNKNOWN
+Flink,8,34.6,Director,UNKNOWN
+AI/R,8,32.1,Other,UNKNOWN
+KWS Group,8,24.5,Other,UNKNOWN
+Randstad Uruguay,8,46.1,Other,LATAM_USD
+SGF Global,8,38.5,Recruiter,UNKNOWN
+Sanofi,8,41.6,Talent Acquisition,UNKNOWN
+Plan A Technologies,7,42.0,Other,UNKNOWN
+Aubay Portugal,7,50.3,Data Engineer,SPAIN_EU
+SEIDOR,7,57.3,Talent Acquisition,SPAIN_EU
 SThree,7,31.6,Consultant,UNKNOWN
-ExxonMobil,7,30.4,Data Engineer,UNKNOWN
-Lean Solutions Group,7,41.6,Talent Acquisition,UNKNOWN
-Nestlé,7,26.9,Other,UNKNOWN
-Plan A Technologies,7,42.4,Other,UNKNOWN
-Hire With Near,7,36.4,Other,UNKNOWN
-Datum,7,22.1,Other,UNKNOWN
-SEIDOR,7,57.7,Talent Acquisition,SPAIN_EU
-VR,7,34.4,HR,UNKNOWN
+Cargill,7,42.1,Talent Acquisition,UNKNOWN
+Gi Group Holding,7,26.7,Other,UNKNOWN
+Walmart Chile,7,43.4,Other,LATAM_USD
+Self Employed,7,23.4,Other,UNKNOWN
+Dasa,7,26.7,HR,UNKNOWN
+Sodexo,7,12.4,Other,UNKNOWN
+10Pearls,7,33.6,Other,UNKNOWN
+Confidential,7,23.4,Data Engineer,UNKNOWN
+Spin,7,37.3,Other,UNKNOWN
+Kairós Digital Solutions S.L,7,29.1,Other,UNKNOWN
+ExxonMobil,7,29.4,Data Engineer,UNKNOWN
+F1RST Digital Services,7,20.1,Other,UNKNOWN
+Experis España,7,65.0,Talent Acquisition,SPAIN_EU
+Nestlé,7,25.7,Other,UNKNOWN
+Bull IT Services,7,54.0,Recruiter,UNKNOWN
+Accendra Health,7,47.4,Talent Acquisition,UNKNOWN
+Capco,7,28.6,Data Engineer,UNKNOWN
+Farmers Insurance,7,45.9,Other,UNKNOWN
+Lean Solutions Group,7,42.0,Talent Acquisition,UNKNOWN
 METARH,7,57.7,Consultant,US_CANADA_NEARSHORE
+TIM Brasil,7,29.1,Other,BRAZIL
+GFT Technologies Brasil,7,44.3,Other,BRAZIL
+NUMEN,7,26.7,Other,UNKNOWN
+Unosquare,7,72.4,Talent Acquisition,LATAM_USD
+Sigma Software Group,7,41.3,Recruiter,UNKNOWN
+SysMap Solutions,7,25.1,Other,UNKNOWN
+TIVIT,7,30.4,Other,UNKNOWN
+Strider,7,31.4,Recruiter,UNKNOWN
+Suzano,6,20.7,Consultant,UNKNOWN
+Truelogic Software,6,45.2,Talent Acquisition,UNKNOWN
 TPC Logística Inteligente,6,17.0,Other,UNKNOWN
-adesso SE,6,51.5,Machine Learning / AI,EUROPE
-etalentum Selección,6,39.2,Talent Acquisition,UNKNOWN
-Zurich Insurance,6,30.3,Other,UNKNOWN
-emagine,6,31.7,Other,UNKNOWN
-Pipefy,6,25.0,HR,UNKNOWN
-Petrobras,6,28.8,Other,BRAZIL
-Coderland,6,43.2,Other,UNKNOWN
-Suzano,6,21.3,Consultant,UNKNOWN

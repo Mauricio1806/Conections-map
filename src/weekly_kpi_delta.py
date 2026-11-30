@@ -38,6 +38,7 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from src.connection_freshness import read_connection_freshness
+from src.daily_outreach import operational_triage
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s  %(levelname)-8s %(message)s", datefmt="%H:%M:%S")
 logger = logging.getLogger(__name__)
@@ -178,7 +179,32 @@ def _top_new_high_value(new_connections_df: pd.DataFrame, n: int = 10) -> list:
     return top[cols].to_dict(orient="records")
 
 
-def _weekly_diagnosis(kpi_df: pd.DataFrame, current: dict) -> dict:
+def reply_next_action_text(triage: dict, current: dict) -> str:
+    """Highest-value next action, quoted from the SAME triage that powers
+    Daily Outreach — never the raw 'Needs My Response' population as urgent."""
+    if not triage:
+        lr = current.get("lead_reactivation", {}) or {}
+        n = lr.get("needs_response_high_priority_count", 0) or 0
+        return (f"Reply to the {n} high-priority 'Needs my response' contacts first"
+                if n else "No urgent replies — focus on Daily Outreach first outreach and USD follow-ups")
+    urgent = triage.get("urgent_replies", 0)
+    active = triage.get("active_process_actions", 0)
+    nonurgent = triage.get("nonurgent_reply_obligations", 0)
+    courtesy = triage.get("courtesy_low_priority", 0)
+    raw = triage.get("raw_needs_my_response", 0)
+    fu_now = triage.get("high_value_followups_due", 0)
+    head = (f"Reply to the {urgent} genuinely urgent conversation{'s' if urgent != 1 else ''} today"
+            if urgent else "No urgent replies today")
+    parts = [head]
+    if active:
+        parts.append(f"then {active} active-process {'replies' if active != 1 else 'reply'} (CV/interview)")
+    parts.append(f"clear {nonurgent} non-urgent reply obligations across the week")
+    parts.append(f"then 3/day of the {fu_now} USD follow-ups due now")
+    return ("; ".join(parts) + f" (raw Needs My Response = {raw}, of which {courtesy} are "
+            f"courtesy/low-priority and not tasks — Daily Outreach triage)")
+
+
+def _weekly_diagnosis(kpi_df: pd.DataFrame, current: dict, triage: dict | None = None) -> dict:
     strategic = kpi_df[kpi_df["category"] == "STRATEGIC"].set_index("metric")
     growth_areas = strategic["absolute_delta"].sort_values(ascending=False)
     strongest = growth_areas.index[0] if len(growth_areas) and growth_areas.iloc[0] > 0 else None
@@ -202,12 +228,8 @@ def _weekly_diagnosis(kpi_df: pd.DataFrame, current: dict) -> dict:
             f"outreach split is measured on new connections in Action Plan Progress (Strategy Mix)"
         )
 
-    lr = current.get("lead_reactivation", {}) or {}
-    needs_response = lr.get("needs_my_response", 0)
-    next_action = (
-        f"Reply to the {needs_response} 'Needs my response' contacts first (Lead Reactivation queue)"
-        if needs_response else "No confirmed/likely response-needed leads this week — focus on This Week Queue outreach"
-    )
+    triage = operational_triage(current) if triage is None else triage
+    next_action = reply_next_action_text(triage, current)
 
     return {
         "strongest_growth_area": strongest,
@@ -482,6 +504,65 @@ def _append_gap_drilldown_new_this_week(current: dict, weekly_segments: list) ->
     current["strategic_gap_people_drilldown"] = existing
 
 
+STANDARD_WEEK_MAX_DAYS = 10   # same threshold as action_plan_progress.compute_period
+
+
+def build_observed_period(previous_label, current_label, gross_new, net_growth) -> dict:
+    """Describes the ACTUAL observed interval between two real snapshots.
+    A longer-than-weekly interval (e.g. a missed weekly export) is reported as
+    one period with weekly-normalised pace for flow metrics; no intermediate
+    week is invented and the unobserved week is never reported as zero."""
+    from datetime import date as _date
+
+    def _p(v):
+        try:
+            return _date.fromisoformat(str(v)[:10])
+        except (TypeError, ValueError):
+            return None
+
+    def _int(v):
+        try:
+            return None if v is None or pd.isna(v) else int(v)
+        except (TypeError, ValueError):
+            return None
+
+    gross_new, net_growth = _int(gross_new), _int(net_growth)
+    prev_d, cur_d = _p(previous_label), _p(current_label)
+    if not prev_d or not cur_d or cur_d <= prev_d:
+        return {"available": False, "baseline_date": previous_label, "current_date": current_label,
+                "data_coverage_status": "NO_BASELINE"}
+    days = (cur_d - prev_d).days
+    weeks = round(days / 7, 2)
+    multi = days > STANDARD_WEEK_MAX_DAYS
+
+    def _pace(v):
+        return round(v / (days / 7), 1) if (v is not None and days) else None
+
+    removed = (gross_new - net_growth) if (gross_new is not None and net_growth is not None) else None
+    return {
+        "available": True,
+        "baseline_date": prev_d.isoformat(),
+        "current_date": cur_d.isoformat(),
+        "period_days": days,
+        "period_weeks": weeks,
+        "label": f"{prev_d.isoformat()} \u2192 {cur_d.isoformat()} ({days}-day period)",
+        "is_multi_week": multi,
+        "gross_new_connections": gross_new,
+        "net_growth": net_growth,
+        "removed_or_lost_estimate": removed,
+        "gross_new_weekly_pace": _pace(gross_new),
+        "net_growth_weekly_pace": _pace(net_growth),
+        "data_coverage_status": "MULTI_WEEK_GAP_SINGLE_INTERVAL" if multi else "WEEKLY",
+        "coverage_note": (
+            f"No snapshot was exported between {prev_d.isoformat()} and {cur_d.isoformat()}. "
+            f"Figures cover the full {days}-day interval ({weeks} weeks); weekly pace = period total / "
+            f"({days}/7). The individual weeks inside this interval are unobserved (not zero), and no "
+            f"intermediate history row was created. Stock metrics (backlogs, totals) are point-in-time "
+            f"levels and are not divided by weeks."
+        ) if multi else None,
+    }
+
+
 def build_weekly_evolution(previous: dict, current: dict, snapshot_meta: dict) -> dict:
     kpi_df = build_kpi_delta(previous, current)
     kpi_df.to_csv(OUTPUTS_DIR / "weekly_kpi_delta.csv", index=False, encoding="utf-8-sig")
@@ -507,9 +588,14 @@ def build_weekly_evolution(previous: dict, current: dict, snapshot_meta: dict) -
     conn_freshness = read_connection_freshness()
     connections_measured_this_week = conn_freshness.get("connections_available_for_current_snapshot", True)
 
+    gross_new = snapshot_meta.get("new_connections_count", 0) if connections_measured_this_week else None
+    net = _row("total_connections")["absolute_delta"] if connections_measured_this_week else None
+    period = build_observed_period(snapshot_meta["previous_label"], snapshot_meta["current_label"], gross_new, net)
+
     evolution = {
         "current_snapshot_label": snapshot_meta["current_label"],
         "previous_snapshot_label": snapshot_meta["previous_label"],
+        "period": period,
         "network_growth": {
             "measured_this_week": connections_measured_this_week,
             "previous_connections": _row("total_connections")["previous_value"],

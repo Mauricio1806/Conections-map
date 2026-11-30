@@ -50,6 +50,7 @@ import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from src.connection_freshness import read_connection_freshness
+from src.daily_outreach import operational_triage
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s  %(levelname)-8s %(message)s", datefmt="%H:%M:%S")
 logger = logging.getLogger(__name__)
@@ -201,12 +202,22 @@ def compute_period(current_json: dict) -> dict:
     }
 
 
+def _exact_weeks(period: dict):
+    """Unrounded pace divisor: weekly_pace = period_total / (period_days / 7)
+    (clamped to >= 1 week, as compute_period does). Not published — a long
+    float like 2.142857142857143 trips the public phone-number scan."""
+    days = period.get("period_days")
+    if days:
+        return max(days / 7, 1)
+    return period.get("period_weeks")
+
+
 def _pace_metrics(period_actual: float, weekly_target_min: float, weekly_target_max: float,
                    period: dict) -> dict:
     """Given a raw period total and weekly min/max targets, compute the
     weekly-pace-normalized figures and a status driven by PACE, not the
     raw period total."""
-    period_weeks = period.get("period_weeks")
+    period_weeks = _exact_weeks(period)
     baseline_available = period.get("baseline_available", False)
 
     if not baseline_available or not period_weeks:
@@ -468,7 +479,7 @@ def build_strategic_growth(new_conn_df: pd.DataFrame, targets: dict, week_cfg: d
     # Primary/LATAM/US/Spain raw counts have no dedicated weekly count target
     # (only the share targets above) — still expose weekly pace so the UI can
     # show "X/wk" instead of a raw multi-week total.
-    period_weeks = period.get("period_weeks")
+    period_weeks = _exact_weeks(period)
 
     def _pace_only(count):
         return round(count / period_weeks, 1) if period_weeks else None
@@ -501,7 +512,7 @@ def build_strategic_growth(new_conn_df: pd.DataFrame, targets: dict, week_cfg: d
 
 
 def build_persona_growth(new_conn_df: pd.DataFrame, period: dict) -> dict:
-    period_weeks = period.get("period_weeks")
+    period_weeks = _exact_weeks(period)
     result = {}
     for key, personas in PERSONA_GROUPS.items():
         count = _persona_set(new_conn_df, personas)
@@ -510,8 +521,10 @@ def build_persona_growth(new_conn_df: pd.DataFrame, period: dict) -> dict:
     return result
 
 
-def build_lead_reactivation(current_json: dict, kpi_lookup: dict, week_cfg: dict, period: dict) -> dict:
+def build_lead_reactivation(current_json: dict, kpi_lookup: dict, week_cfg: dict, period: dict,
+                            triage: dict | None = None) -> dict:
     lr = current_json.get("lead_reactivation", {}) or {}
+    triage = triage or {}
     new_conversations_started = lr.get("total_conversations", 0) - _kpi(
         kpi_lookup, "MESSAGE_INTELLIGENCE", "conversations_analyzed", "previous_value", 0)
 
@@ -552,6 +565,20 @@ def build_lead_reactivation(current_json: dict, kpi_lookup: dict, week_cfg: dict
         "warm_reactivation_delta": warm_current - warm_previous,
         "dormant_warm_current": lr.get("dormant_warm_leads", 0),
         "rejected_closed_current": lr.get("rejected_closed", 0),
+        # Operational triage: identical engine to Daily Outreach. The raw
+        # needs_my_response population is research context, never "urgent".
+        "triage_available": bool(triage),
+        "urgent_replies_current": triage.get("urgent_replies"),
+        "active_process_actions_current": triage.get("active_process_actions"),
+        "nonurgent_reply_obligations_current": triage.get("nonurgent_reply_obligations"),
+        "courtesy_low_priority_current": triage.get("courtesy_low_priority"),
+        "actionable_reply_obligations_current": triage.get("actionable_reply_obligations"),
+        "active_process_queue_current": triage.get("active_process_queue"),
+        "followups_due_now_current": triage.get("high_value_followups_due"),
+        "followups_this_month_current": triage.get("followups_this_month"),
+        "keep_warm_backlog_current": triage.get("keep_warm_followup_backlog"),
+        "reactivation_due_current": triage.get("reactivation_due"),
+        "usd_crm_followups_due_backlog": triage.get("usd_crm_followups_due_backlog"),
     }
 
 
@@ -671,10 +698,19 @@ def build_diagnosis(network: dict, strategic: dict, leads: dict, untapped: dict,
                        "message": "Advisory: LATAM/USD allocation is healthy. Optionally add a small Spain/EU "
                                   "exploratory block for 2027 positioning — do not reduce LATAM/USD focus."})
 
-    if leads["needs_my_response_current"] > NEEDS_RESPONSE_HIGH_THRESHOLD:
-        rules.append({"rule": "needs_my_response_high",
-                       "message": "Reply queue is becoming a bottleneck. "
-                                  "Clear Needs My Response before adding more new contacts."})
+    actionable = (leads.get("actionable_reply_obligations_current")
+                  if leads.get("triage_available") else leads["needs_my_response_current"])
+    if (actionable or 0) > NEEDS_RESPONSE_HIGH_THRESHOLD:
+        if leads.get("triage_available"):
+            msg = (f"Reply queue: {leads['urgent_replies_current']} urgent + "
+                   f"{leads['active_process_actions_current']} active-process replies today, "
+                   f"{leads['nonurgent_reply_obligations_current']} non-urgent obligations to clear this week "
+                   f"({leads['courtesy_low_priority_current']} courtesy/low-priority threads are not tasks). "
+                   "Keep new connection requests selective until these are cleared.")
+        else:
+            msg = ("Reply queue is becoming a bottleneck. "
+                   "Clear Needs My Response before adding more new contacts.")
+        rules.append({"rule": "needs_my_response_high", "message": msg})
 
     if untapped["high_value_untapped_current"] > HIGH_VALUE_UNTAPPED_HIGH_THRESHOLD:
         rules.append({"rule": "high_value_untapped_high",
@@ -707,13 +743,21 @@ def overall_diagnosis_status(diagnosis_rules: list, network: dict, baseline_avai
     return "ON_TRACK"
 
 
+def _reply_queue_phrase(leads: dict) -> str:
+    if not leads.get("triage_available"):
+        return f"currently {leads['needs_my_response_current']} awaiting your response"
+    return (f"{leads['urgent_replies_current']} urgent, {leads['active_process_actions_current']} active-process "
+            f"and {leads['nonurgent_reply_obligations_current']} non-urgent replies owed; "
+            f"{leads['followups_due_now_current']} USD follow-ups due now")
+
+
 def build_next_week_recommendation(week_index: int, targets: dict, leads: dict, untapped: dict) -> str:
     next_index = min(week_index + 1, 4)
     next_cfg = targets.get(f"week_{next_index}", {})
     return (
         f"Next week: keep 80-90% effort on LATAM/USD. "
         f"Prioritize {next_cfg.get('reactivation_target_min', 10)}-{next_cfg.get('reactivation_target_max', 15)} "
-        f"Lead Reactivation contacts (currently {leads['needs_my_response_current']} awaiting your response), "
+        f"Lead Reactivation contacts ({_reply_queue_phrase(leads)}), "
         f"{next_cfg.get('untapped_outreach_target_min', 15)}-{next_cfg.get('untapped_outreach_target_max', 20)} "
         f"Untapped LATAM recruiters/TA (currently {untapped['high_value_untapped_current']} high-value untapped), "
         f"and {next_cfg.get('new_connections_target_min', 30)}-{next_cfg.get('new_connections_target_max', 50)} "
@@ -813,24 +857,36 @@ def build_weekly_history_row(snapshot_number: int, week_key: str, week_cfg: dict
 def upsert_weekly_history(row: dict) -> pd.DataFrame:
     """Append this snapshot's row, replacing any existing row with the same
     snapshot_number (idempotent re-runs), then persist sorted by snapshot_number."""
+    # Existing rows are read and re-written as raw strings so prior weeks stay
+    # byte-identical across refreshes (a numeric round-trip turned "14034"
+    # into "14034.0" whenever older rows had blanks in that column).
     if HISTORY_CSV.exists():
         try:
-            existing = pd.read_csv(HISTORY_CSV, encoding="utf-8-sig")
+            existing = pd.read_csv(HISTORY_CSV, encoding="utf-8-sig", dtype=str, keep_default_na=False)
         except Exception:
             existing = pd.DataFrame(columns=HISTORY_COLUMNS)
     else:
         existing = pd.DataFrame(columns=HISTORY_COLUMNS)
 
-    new_row_df = pd.DataFrame([row])
+    new_row_df = pd.DataFrame([{k: _history_cell(v) for k, v in row.items()}])
     if existing.empty:
         updated = new_row_df
     else:
-        existing = existing[existing["snapshot_number"] != row["snapshot_number"]]
+        existing = existing[existing["snapshot_number"].astype(str) != str(int(row["snapshot_number"]))]
         updated = new_row_df if existing.empty else pd.concat([existing, new_row_df], ignore_index=True)
-    updated = updated.sort_values("snapshot_number").reset_index(drop=True)
+    updated = updated.fillna("")
+    updated = updated.iloc[updated["snapshot_number"].astype(int).argsort(kind="stable")].reset_index(drop=True)
     updated.to_csv(HISTORY_CSV, index=False, encoding="utf-8-sig")
     logger.info(f"  Weekly history updated: {HISTORY_CSV.name} ({len(updated)} week(s) on record)")
-    return updated
+    return pd.read_csv(HISTORY_CSV, encoding="utf-8-sig")
+
+
+def _history_cell(v) -> str:
+    """String form for a new history cell (keeps the value's own int/float
+    type, as the original numeric writer did); None/NaN become blank."""
+    if v is None or (isinstance(v, float) and pd.isna(v)):
+        return ""
+    return str(v)
 
 
 def build_weekly_history_block(history_df: pd.DataFrame) -> dict:
@@ -970,7 +1026,13 @@ def build_public_block(week_key: str, week_index: int, snapshot_count: int, base
          "sub": "new conversations this period", "status": leads.get("reactivation_pace_status")},
         {"title": "Untapped Activated", "value": untapped["untapped_activated_this_week"],
          "status": untapped.get("untapped_activated_pace_status")},
-        {"title": "Needs My Response", "value": leads["needs_my_response_current"]},
+        ({"title": "Urgent Replies", "value": leads["urgent_replies_current"],
+          "sub": (f"{leads['active_process_actions_current']} active-process / "
+                  f"{leads['nonurgent_reply_obligations_current']} non-urgent / "
+                  f"{leads['courtesy_low_priority_current']} courtesy (raw Needs My Response "
+                  f"{leads['needs_my_response_current']}) - same triage as Daily Outreach")}
+         if leads.get("triage_available") else
+         {"title": "Needs My Response", "value": leads["needs_my_response_current"]}),
         {"title": "Needs Company Mapping", "value": quality["needs_company_mapping_current"],
          "delta": quality["needs_company_mapping_delta"]},
     ]
@@ -999,7 +1061,9 @@ def build_public_block(week_key: str, week_index: int, snapshot_count: int, base
             for k, v in persona.items() if not k.endswith("_weekly_pace")
         ],
         "lead_pipeline_movement": [
-            {"label": "Needs My Response", "value": leads["needs_my_response_current"]},
+            {"label": "Urgent Replies", "value": leads.get("urgent_replies_current")},
+            {"label": "Actionable Reply Obligations", "value": leads.get("actionable_reply_obligations_current")},
+            {"label": "Needs My Response (raw)", "value": leads["needs_my_response_current"]},
             {"label": "Hot Reactivation", "value": leads["hot_reactivation_current"]},
             {"label": "Warm Reactivation", "value": leads["warm_reactivation_current"]},
             {"label": "Follow-ups Due", "value": leads["followups_due_current"]},
@@ -1092,7 +1156,8 @@ def main():
     network = build_network_growth(kpi_lookup, week_cfg, new_conn_df, period, connections_measured_this_week)
     strategic = build_strategic_growth(effective_new_conn_df, targets, week_cfg, period)
     persona = build_persona_growth(effective_new_conn_df, period)
-    leads = build_lead_reactivation(current_json, kpi_lookup, week_cfg, period)
+    triage = operational_triage(current_json)
+    leads = build_lead_reactivation(current_json, kpi_lookup, week_cfg, period, triage)
     untapped = build_untapped_movement(current_json, week_cfg, period)
     top_contacts = build_top_contacts(current_json, previous_json, kpi_lookup)
     quality = build_data_quality(current_json, kpi_lookup)

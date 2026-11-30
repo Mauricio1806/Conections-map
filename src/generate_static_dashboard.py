@@ -171,6 +171,10 @@ def main():
     # local compatibility artifact mirrors exactly what is published.
     try:
         do = add_daily_outreach_to_payload(full_payload)
+        if do.get("available") and isinstance(full_payload.get("lead_reactivation"), dict):
+            # Executive Overview / Lead Reactivation quote the same triage.
+            full_payload["lead_reactivation"]["operational_triage"] = {
+                k: v for k, v in do["reply_triage"].items() if k != "definitions"}
         if do.get("available"):
             ds = do["summary"]
             logger.info(f"  Daily Outreach: actionable={ds['total_actionable']} top={ds['top_ready']} "

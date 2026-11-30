@@ -4,10 +4,10 @@
       "plan": "30-Day Plan",
       "market": "LATAM_USD",
       "persona": "Recruiter",
-      "current_count": 66,
+      "current_count": 74,
       "target_count": 80,
-      "gap_count": 14,
-      "gap_percentage": 18,
+      "gap_count": 6,
+      "gap_percentage": 8,
       "urgency_level": "Low",
       "recommended_action": "LOW: Continue organic growth for Recruiter in LATAM_USD. Accept inbound connections, no proactive push needed.",
       "timeframe": "30d",
@@ -18,7 +18,7 @@
         "company_query": "recruiter Hays",
         "people_search_url": "https://www.linkedin.com/search/results/people/?keywords=data%20engineer%20recruiter%20LATAM",
         "recommended_filters": "People · 2nd degree first · Locations: Brazil, Argentina, Colombia, Chile, Mexico, Uruguay, Peru · Keywords to try manually: LATAM, Latin America, Remote, Data Engineer, Azure, AWS, Databricks, Snowflake",
-        "search_rationale": "Uses real title and region terms for Recruiter in LATAM/USD instead of the internal bucket label 'LATAM_USD', which LinkedIn does not index as a keyword. Broad discovery query — refine further with the Location/Company filters above, not by adding more words to the search box. Target: roughly 14 contacts in this segment.",
+        "search_rationale": "Uses real title and region terms for Recruiter in LATAM/USD instead of the internal bucket label 'LATAM_USD', which LinkedIn does not index as a keyword. Broad discovery query — refine further with the Location/Company filters above, not by adding more words to the search box. Target: roughly 6 contacts in this segment.",
         "fallback_queries": [
           "tech recruiter LATAM",
           "IT recruiter LATAM",
@@ -35,10 +35,10 @@
       "plan": "30-Day Plan",
       "market": "US_CANADA_NEARSHORE",
       "persona": "Recruiter",
-      "current_count": 43,
+      "current_count": 44,
       "target_count": 80,
-      "gap_count": 37,
-      "gap_percentage": 46,
+      "gap_count": 36,
+      "gap_percentage": 45,
       "urgency_level": "Medium",
       "recommended_action": "MEDIUM: Add Recruiter in US_CANADA_NEARSHORE to your weekly outreach rotation. 2-3 connections per week is sufficient.",
       "timeframe": "30d",
@@ -49,7 +49,7 @@
         "company_query": "recruiter Nearsure",
         "people_search_url": "https://www.linkedin.com/search/results/people/?keywords=nearshore%20recruiter%20data%20engineer",
         "recommended_filters": "People · 2nd degree first · Locations: United States, Canada · Keywords to try manually: nearshore, LATAM, remote, contractor, Latin America",
-        "search_rationale": "Uses real title and region terms for Recruiter in US/Canada Nearshore instead of the internal bucket label 'US_CANADA_NEARSHORE', which LinkedIn does not index as a keyword. Broad discovery query — refine further with the Location/Company filters above, not by adding more words to the search box. Target: roughly 37 contacts in this segment.",
+        "search_rationale": "Uses real title and region terms for Recruiter in US/Canada Nearshore instead of the internal bucket label 'US_CANADA_NEARSHORE', which LinkedIn does not index as a keyword. Broad discovery query — refine further with the Location/Company filters above, not by adding more words to the search box. Target: roughly 36 contacts in this segment.",
         "fallback_queries": [
           "remote recruiter Latin America data",
           "technical recruiter nearshore",
@@ -65,10 +65,10 @@
       "plan": "30-Day Plan",
       "market": "US_CANADA_NEARSHORE",
       "persona": "Talent Acquisition",
-      "current_count": 33,
+      "current_count": 35,
       "target_count": 60,
-      "gap_count": 27,
-      "gap_percentage": 45,
+      "gap_count": 25,
+      "gap_percentage": 42,
       "urgency_level": "Medium",
       "recommended_action": "MEDIUM: Add Talent Acquisition in US_CANADA_NEARSHORE to your weekly outreach rotation. 2-3 connections per week is sufficient.",
       "timeframe": "30d",
@@ -79,7 +79,7 @@
         "company_query": "talent acquisition Nearsure",
         "people_search_url": "https://www.linkedin.com/search/results/people/?keywords=nearshore%20recruiter%20data%20engineer",
         "recommended_filters": "People · 2nd degree first · Locations: United States, Canada · Keywords to try manually: nearshore, LATAM, remote, contractor, Latin America",
-        "search_rationale": "Uses real title and region terms for Talent Acquisition in US/Canada Nearshore instead of the internal bucket label 'US_CANADA_NEARSHORE', which LinkedIn does not index as a keyword. Broad discovery query — refine further with the Location/Company filters above, not by adding more words to the search box. Target: roughly 27 contacts in this segment.",
+        "search_rationale": "Uses real title and region terms for Talent Acquisition in US/Canada Nearshore instead of the internal bucket label 'US_CANADA_NEARSHORE', which LinkedIn does not index as a keyword. Broad discovery query — refine further with the Location/Company filters above, not by adding more words to the search box. Target: roughly 25 contacts in this segment.",
         "fallback_queries": [
           "remote recruiter Latin America data",
           "technical recruiter nearshore",
@@ -95,7 +95,7 @@
       "plan": "30-Day Plan",
       "market": "LATAM_USD",
       "persona": "Talent Acquisition",
-      "current_count": 127,
+      "current_count": 141,
       "target_count": 60,
       "gap_count": 0,
       "gap_percentage": 0,
@@ -308,10 +308,10 @@
       "plan": "60-Day Plan",
       "market": "LATAM_USD",
       "persona": "Recruiter",
-      "current_count": 66,
+      "current_count": 74,
       "target_count": 80,
-      "gap_count": 14,
-      "gap_percentage": 18,
+      "gap_count": 6,
+      "gap_percentage": 8,
       "urgency_level": "Low",
       "recommended_action": "LOW: Continue organic growth for Recruiter in LATAM_USD. Accept inbound connections, no proactive push needed.",
       "timeframe": "30d",
@@ -322,7 +322,7 @@
         "company_query": "recruiter Hays",
         "people_search_url": "https://www.linkedin.com/search/results/people/?keywords=data%20engineer%20recruiter%20LATAM",
         "recommended_filters": "People · 2nd degree first · Locations: Brazil, Argentina, Colombia, Chile, Mexico, Uruguay, Peru · Keywords to try manually: LATAM, Latin America, Remote, Data Engineer, Azure, AWS, Databricks, Snowflake",
-        "search_rationale": "Uses real title and region terms for Recruiter in LATAM/USD instead of the internal bucket label 'LATAM_USD', which LinkedIn does not index as a keyword. Broad discovery query — refine further with the Location/Company filters above, not by adding more words to the search box. Target: roughly 14 contacts in this segment.",
+        "search_rationale": "Uses real title and region terms for Recruiter in LATAM/USD instead of the internal bucket label 'LATAM_USD', which LinkedIn does not index as a keyword. Broad discovery query — refine further with the Location/Company filters above, not by adding more words to the search box. Target: roughly 6 contacts in this segment.",
         "fallback_queries": [
           "tech recruiter LATAM",
           "IT recruiter LATAM",
@@ -339,10 +339,10 @@
       "plan": "60-Day Plan",
       "market": "US_CANADA_NEARSHORE",
       "persona": "Recruiter",
-      "current_count": 43,
+      "current_count": 44,
       "target_count": 80,
-      "gap_count": 37,
-      "gap_percentage": 46,
+      "gap_count": 36,
+      "gap_percentage": 45,
       "urgency_level": "Medium",
       "recommended_action": "MEDIUM: Add Recruiter in US_CANADA_NEARSHORE to your weekly outreach rotation. 2-3 connections per week is sufficient.",
       "timeframe": "30d",
@@ -353,7 +353,7 @@
         "company_query": "recruiter Nearsure",
         "people_search_url": "https://www.linkedin.com/search/results/people/?keywords=nearshore%20recruiter%20data%20engineer",
         "recommended_filters": "People · 2nd degree first · Locations: United States, Canada · Keywords to try manually: nearshore, LATAM, remote, contractor, Latin America",
-        "search_rationale": "Uses real title and region terms for Recruiter in US/Canada Nearshore instead of the internal bucket label 'US_CANADA_NEARSHORE', which LinkedIn does not index as a keyword. Broad discovery query — refine further with the Location/Company filters above, not by adding more words to the search box. Target: roughly 37 contacts in this segment.",
+        "search_rationale": "Uses real title and region terms for Recruiter in US/Canada Nearshore instead of the internal bucket label 'US_CANADA_NEARSHORE', which LinkedIn does not index as a keyword. Broad discovery query — refine further with the Location/Company filters above, not by adding more words to the search box. Target: roughly 36 contacts in this segment.",
         "fallback_queries": [
           "remote recruiter Latin America data",
           "technical recruiter nearshore",
@@ -369,10 +369,10 @@
       "plan": "60-Day Plan",
       "market": "US_CANADA_NEARSHORE",
       "persona": "Talent Acquisition",
-      "current_count": 33,
+      "current_count": 35,
       "target_count": 60,
-      "gap_count": 27,
-      "gap_percentage": 45,
+      "gap_count": 25,
+      "gap_percentage": 42,
       "urgency_level": "Medium",
       "recommended_action": "MEDIUM: Add Talent Acquisition in US_CANADA_NEARSHORE to your weekly outreach rotation. 2-3 connections per week is sufficient.",
       "timeframe": "30d",
@@ -383,7 +383,7 @@
         "company_query": "talent acquisition Nearsure",
         "people_search_url": "https://www.linkedin.com/search/results/people/?keywords=nearshore%20recruiter%20data%20engineer",
         "recommended_filters": "People · 2nd degree first · Locations: United States, Canada · Keywords to try manually: nearshore, LATAM, remote, contractor, Latin America",
-        "search_rationale": "Uses real title and region terms for Talent Acquisition in US/Canada Nearshore instead of the internal bucket label 'US_CANADA_NEARSHORE', which LinkedIn does not index as a keyword. Broad discovery query — refine further with the Location/Company filters above, not by adding more words to the search box. Target: roughly 27 contacts in this segment.",
+        "search_rationale": "Uses real title and region terms for Talent Acquisition in US/Canada Nearshore instead of the internal bucket label 'US_CANADA_NEARSHORE', which LinkedIn does not index as a keyword. Broad discovery query — refine further with the Location/Company filters above, not by adding more words to the search box. Target: roughly 25 contacts in this segment.",
         "fallback_queries": [
           "remote recruiter Latin America data",
           "technical recruiter nearshore",
@@ -399,7 +399,7 @@
       "plan": "60-Day Plan",
       "market": "LATAM_USD",
       "persona": "Talent Acquisition",
-      "current_count": 127,
+      "current_count": 141,
       "target_count": 60,
       "gap_count": 0,
       "gap_percentage": 0,
@@ -813,10 +813,10 @@
       "plan": "90-Day Plan",
       "market": "EUROPE",
       "persona": "Recruiter",
-      "current_count": 16,
+      "current_count": 18,
       "target_count": 60,
-      "gap_count": 44,
-      "gap_percentage": 73,
+      "gap_count": 42,
+      "gap_percentage": 70,
       "urgency_level": "High",
       "recommended_action": "HIGH: Prioritize Recruiter in EUROPE. Send 3-5 connection requests daily. Engage with their posts before connecting.",
       "timeframe": "75d",
@@ -827,7 +827,7 @@
         "company_query": "recruiter Capgemini",
         "people_search_url": "https://www.linkedin.com/search/results/people/?keywords=data%20engineer%20recruiter%20Europe",
         "recommended_filters": "People · 2nd degree first · Locations: Germany, Netherlands, Ireland, Portugal, Spain · Keywords to try manually: Europe, remote, data platform, data engineer",
-        "search_rationale": "Uses real title and region terms for Recruiter in Europe using a region LinkedIn actually indexes. Broad discovery query — refine further with the Location/Company filters above, not by adding more words to the search box. Target: roughly 44 contacts in this segment.",
+        "search_rationale": "Uses real title and region terms for Recruiter in Europe using a region LinkedIn actually indexes. Broad discovery query — refine further with the Location/Company filters above, not by adding more words to the search box. Target: roughly 42 contacts in this segment.",
         "fallback_queries": [
           "talent acquisition Europe data",
           "recruiter Germany data engineer",
@@ -900,10 +900,10 @@
       "plan": "90-Day Plan",
       "market": "LATAM_USD",
       "persona": "Recruiter",
-      "current_count": 66,
+      "current_count": 74,
       "target_count": 80,
-      "gap_count": 14,
-      "gap_percentage": 18,
+      "gap_count": 6,
+      "gap_percentage": 8,
       "urgency_level": "Low",
       "recommended_action": "LOW: Continue organic growth for Recruiter in LATAM_USD. Accept inbound connections, no proactive push needed.",
       "timeframe": "30d",
@@ -914,7 +914,7 @@
         "company_query": "recruiter Hays",
         "people_search_url": "https://www.linkedin.com/search/results/people/?keywords=data%20engineer%20recruiter%20LATAM",
         "recommended_filters": "People · 2nd degree first · Locations: Brazil, Argentina, Colombia, Chile, Mexico, Uruguay, Peru · Keywords to try manually: LATAM, Latin America, Remote, Data Engineer, Azure, AWS, Databricks, Snowflake",
-        "search_rationale": "Uses real title and region terms for Recruiter in LATAM/USD instead of the internal bucket label 'LATAM_USD', which LinkedIn does not index as a keyword. Broad discovery query — refine further with the Location/Company filters above, not by adding more words to the search box. Target: roughly 14 contacts in this segment.",
+        "search_rationale": "Uses real title and region terms for Recruiter in LATAM/USD instead of the internal bucket label 'LATAM_USD', which LinkedIn does not index as a keyword. Broad discovery query — refine further with the Location/Company filters above, not by adding more words to the search box. Target: roughly 6 contacts in this segment.",
         "fallback_queries": [
           "tech recruiter LATAM",
           "IT recruiter LATAM",
@@ -959,10 +959,10 @@
       "plan": "90-Day Plan",
       "market": "US_CANADA_NEARSHORE",
       "persona": "Recruiter",
-      "current_count": 43,
+      "current_count": 44,
       "target_count": 80,
-      "gap_count": 37,
-      "gap_percentage": 46,
+      "gap_count": 36,
+      "gap_percentage": 45,
       "urgency_level": "Medium",
       "recommended_action": "MEDIUM: Add Recruiter in US_CANADA_NEARSHORE to your weekly outreach rotation. 2-3 connections per week is sufficient.",
       "timeframe": "30d",
@@ -973,7 +973,7 @@
         "company_query": "recruiter Nearsure",
         "people_search_url": "https://www.linkedin.com/search/results/people/?keywords=nearshore%20recruiter%20data%20engineer",
         "recommended_filters": "People · 2nd degree first · Locations: United States, Canada · Keywords to try manually: nearshore, LATAM, remote, contractor, Latin America",
-        "search_rationale": "Uses real title and region terms for Recruiter in US/Canada Nearshore instead of the internal bucket label 'US_CANADA_NEARSHORE', which LinkedIn does not index as a keyword. Broad discovery query — refine further with the Location/Company filters above, not by adding more words to the search box. Target: roughly 37 contacts in this segment.",
+        "search_rationale": "Uses real title and region terms for Recruiter in US/Canada Nearshore instead of the internal bucket label 'US_CANADA_NEARSHORE', which LinkedIn does not index as a keyword. Broad discovery query — refine further with the Location/Company filters above, not by adding more words to the search box. Target: roughly 36 contacts in this segment.",
         "fallback_queries": [
           "remote recruiter Latin America data",
           "technical recruiter nearshore",
@@ -989,10 +989,10 @@
       "plan": "90-Day Plan",
       "market": "US_CANADA_NEARSHORE",
       "persona": "Talent Acquisition",
-      "current_count": 33,
+      "current_count": 35,
       "target_count": 60,
-      "gap_count": 27,
-      "gap_percentage": 45,
+      "gap_count": 25,
+      "gap_percentage": 42,
       "urgency_level": "Medium",
       "recommended_action": "MEDIUM: Add Talent Acquisition in US_CANADA_NEARSHORE to your weekly outreach rotation. 2-3 connections per week is sufficient.",
       "timeframe": "30d",
@@ -1003,7 +1003,7 @@
         "company_query": "talent acquisition Nearsure",
         "people_search_url": "https://www.linkedin.com/search/results/people/?keywords=nearshore%20recruiter%20data%20engineer",
         "recommended_filters": "People · 2nd degree first · Locations: United States, Canada · Keywords to try manually: nearshore, LATAM, remote, contractor, Latin America",
-        "search_rationale": "Uses real title and region terms for Talent Acquisition in US/Canada Nearshore instead of the internal bucket label 'US_CANADA_NEARSHORE', which LinkedIn does not index as a keyword. Broad discovery query — refine further with the Location/Company filters above, not by adding more words to the search box. Target: roughly 27 contacts in this segment.",
+        "search_rationale": "Uses real title and region terms for Talent Acquisition in US/Canada Nearshore instead of the internal bucket label 'US_CANADA_NEARSHORE', which LinkedIn does not index as a keyword. Broad discovery query — refine further with the Location/Company filters above, not by adding more words to the search box. Target: roughly 25 contacts in this segment.",
         "fallback_queries": [
           "remote recruiter Latin America data",
           "technical recruiter nearshore",
@@ -1019,7 +1019,7 @@
       "plan": "90-Day Plan",
       "market": "LATAM_USD",
       "persona": "Talent Acquisition",
-      "current_count": 127,
+      "current_count": 141,
       "target_count": 60,
       "gap_count": 0,
       "gap_percentage": 0,
@@ -1050,7 +1050,7 @@
       "plan": "90-Day Plan",
       "market": "LATAM_USD",
       "persona": "Director",
-      "current_count": 40,
+      "current_count": 41,
       "target_count": 20,
       "gap_count": 0,
       "gap_percentage": 0,
@@ -1081,155 +1081,167 @@
     "summary": {
       "week_key": "week_4",
       "week_index": 4,
-      "snapshot_count": 19,
+      "snapshot_count": 20,
       "baseline_available": true,
       "primary_focus": "Follow-up + conversion + cleanup",
       "plan_status": "ON_TRACK",
       "period": {
         "baseline_available": true,
-        "current_snapshot_date": "2026-11-15",
-        "previous_snapshot_date": "2026-11-08",
-        "period_days": 7,
-        "period_weeks": 1.0,
-        "is_multi_week": false,
-        "note": "Current comparison covers 7 days — treated as a single weekly snapshot."
+        "current_snapshot_date": "2026-11-30",
+        "previous_snapshot_date": "2026-11-15",
+        "period_days": 15,
+        "period_weeks": 2.14,
+        "is_multi_week": true,
+        "note": "Current comparison covers 15 days / 2.1 weeks. Weekly progress is normalized by pace."
       },
-      "period_warning": null
+      "period_warning": "Current comparison covers 15 days / 2.1 weeks. Weekly progress is normalized by pace."
     },
     "weekly_metrics": {
       "network_growth": {
         "connections_measured_this_week": true,
-        "total_connections_current": 14212,
-        "total_connections_previous": 14034,
-        "new_connections_count": 205,
-        "new_connections_delta": 178,
+        "total_connections_current": 14597,
+        "total_connections_previous": 14212,
+        "new_connections_count": 440,
+        "new_connections_delta": 385,
         "new_connections_target_min": 20,
         "new_connections_target_max": 40,
-        "new_connections_progress_pct": 512.5,
+        "new_connections_progress_pct": 513.2,
         "new_connections_status": "AHEAD",
-        "new_connections_period_actual": 205,
-        "new_connections_weekly_pace": 205.0,
-        "new_connections_period_target_min": 20.0,
-        "new_connections_period_target_max": 40.0,
-        "gross_new_connections": 205,
-        "net_connection_growth": 178,
-        "connection_churn_or_removed_estimate": 27,
+        "new_connections_period_actual": 440,
+        "new_connections_weekly_pace": 205.3,
+        "new_connections_period_target_min": 42.9,
+        "new_connections_period_target_max": 85.7,
+        "gross_new_connections": 440,
+        "net_connection_growth": 385,
+        "connection_churn_or_removed_estimate": 55,
         "gross_vs_net_note": "Gross new connections can be higher than net growth when some prior connections disappear, are removed, or exports change."
       },
       "strategic_growth": {
-        "new_latam_usd_connections": 30,
-        "new_us_nearshore_connections": 5,
-        "new_spain_eu_connections": 2,
-        "new_global_staffing_connections": 16,
-        "new_global_opportunity_connections": 80,
-        "primary_focus_new_connections": 52,
-        "primary_focus_weekly_pace": 52.0,
-        "europe_exploratory_new_connections": 2,
-        "europe_exploratory_period_actual": 2,
-        "europe_exploratory_weekly_pace": 2.0,
+        "new_latam_usd_connections": 82,
+        "new_us_nearshore_connections": 11,
+        "new_spain_eu_connections": 0,
+        "new_global_staffing_connections": 22,
+        "new_global_opportunity_connections": 159,
+        "primary_focus_new_connections": 127,
+        "primary_focus_weekly_pace": 59.3,
+        "europe_exploratory_new_connections": 4,
+        "europe_exploratory_period_actual": 4,
+        "europe_exploratory_weekly_pace": 1.9,
         "europe_exploratory_weekly_target_min": 5,
         "europe_exploratory_weekly_target_max": 10,
-        "europe_exploratory_period_target_min": 5.0,
-        "europe_exploratory_period_target_max": 10.0,
+        "europe_exploratory_period_target_min": 10.7,
+        "europe_exploratory_period_target_max": 21.4,
         "europe_exploratory_pace_status": "BELOW_TARGET",
-        "unclassified_new_connections": 151,
-        "unclassified_share": 0.7366,
-        "actual_primary_share": 0.963,
-        "actual_europe_share": 0.037,
+        "unclassified_new_connections": 309,
+        "unclassified_share": 0.7023,
+        "actual_primary_share": 0.9695,
+        "actual_europe_share": 0.0305,
         "target_primary_share": 0.9,
         "target_europe_share": 0.1,
         "strategy_mix_status": "TOO_LITTLE_EU",
         "classification_risk_status": "CLASSIFICATION_BACKLOG_INCREASED"
       },
       "persona_growth": {
-        "new_recruiters": 36,
-        "new_recruiters_weekly_pace": 36.0,
-        "new_talent_acquisition": 78,
-        "new_talent_acquisition_weekly_pace": 78.0,
-        "new_hiring_managers": 1,
-        "new_hiring_managers_weekly_pace": 1.0,
-        "new_data_leaders": 6,
-        "new_data_leaders_weekly_pace": 6.0,
-        "new_data_peers": 6,
-        "new_data_peers_weekly_pace": 6.0,
-        "new_executives": 3,
-        "new_executives_weekly_pace": 3.0
+        "new_recruiters": 74,
+        "new_recruiters_weekly_pace": 34.5,
+        "new_talent_acquisition": 188,
+        "new_talent_acquisition_weekly_pace": 87.7,
+        "new_hiring_managers": 0,
+        "new_hiring_managers_weekly_pace": 0.0,
+        "new_data_leaders": 10,
+        "new_data_leaders_weekly_pace": 4.7,
+        "new_data_peers": 2,
+        "new_data_peers_weekly_pace": 0.9,
+        "new_executives": 6,
+        "new_executives_weekly_pace": 2.8
       },
       "lead_reactivation": {
-        "conversations_current": 6959,
-        "conversations_previous": 6793,
-        "new_conversations_started": 166,
-        "new_conversations_weekly_pace": 166.0,
+        "conversations_current": 7343,
+        "conversations_previous": 6959,
+        "new_conversations_started": 384,
+        "new_conversations_weekly_pace": 179.2,
         "reactivation_weekly_target_min": 15,
         "reactivation_weekly_target_max": 25,
-        "reactivation_period_target_min": 15.0,
-        "reactivation_period_target_max": 25.0,
+        "reactivation_period_target_min": 32.1,
+        "reactivation_period_target_max": 53.6,
         "reactivation_pace_status": "AHEAD",
-        "followups_due_current": 1498,
-        "needs_my_response_current": 90,
-        "needs_my_response_previous": 92,
-        "needs_my_response_delta": -2,
-        "hot_reactivation_current": 262,
-        "hot_reactivation_previous": 257,
-        "hot_reactivation_delta": 5,
-        "warm_reactivation_current": 1131,
-        "warm_reactivation_previous": 1118,
-        "warm_reactivation_delta": 13,
+        "followups_due_current": 1579,
+        "needs_my_response_current": 92,
+        "needs_my_response_previous": 90,
+        "needs_my_response_delta": 2,
+        "hot_reactivation_current": 273,
+        "hot_reactivation_previous": 262,
+        "hot_reactivation_delta": 11,
+        "warm_reactivation_current": 1147,
+        "warm_reactivation_previous": 1131,
+        "warm_reactivation_delta": 16,
         "dormant_warm_current": 165,
-        "rejected_closed_current": 5
+        "rejected_closed_current": 4,
+        "triage_available": true,
+        "urgent_replies_current": 3,
+        "active_process_actions_current": 1,
+        "nonurgent_reply_obligations_current": 46,
+        "courtesy_low_priority_current": 42,
+        "actionable_reply_obligations_current": 50,
+        "active_process_queue_current": 94,
+        "followups_due_now_current": 107,
+        "followups_this_month_current": 187,
+        "keep_warm_backlog_current": 184,
+        "reactivation_due_current": 397,
+        "usd_crm_followups_due_backlog": 2184
       },
       "untapped_network": {
-        "never_contacted_current": 7286,
-        "never_contacted_previous": 7276,
-        "high_value_untapped_current": 21,
-        "high_value_untapped_previous": 18,
-        "untapped_activated_this_week": 21,
-        "untapped_activated_weekly_pace": 21.0,
+        "never_contacted_current": 7291,
+        "never_contacted_previous": 7286,
+        "high_value_untapped_current": 26,
+        "high_value_untapped_previous": 21,
+        "untapped_activated_this_week": 37,
+        "untapped_activated_weekly_pace": 17.3,
         "untapped_outreach_weekly_target_min": 10,
         "untapped_outreach_weekly_target_max": 20,
-        "untapped_activated_pace_status": "AHEAD",
-        "new_connections_not_contacted_yet": 84,
+        "untapped_activated_pace_status": "ON_TRACK",
+        "new_connections_not_contacted_yet": 137,
         "untapped_queue_completed_estimate": 20,
-        "untapped_backlog_change": 3,
+        "untapped_backlog_change": 5,
         "available": true
       },
       "top_contacts": {
-        "top_priority_contacts_current": 335,
-        "top_priority_contacts_previous": 338,
-        "outreach_adjusted_score_avg_current": 45.7,
-        "outreach_adjusted_score_avg_previous": 47.6
+        "top_priority_contacts_current": 356,
+        "top_priority_contacts_previous": 335,
+        "outreach_adjusted_score_avg_current": 49.7,
+        "outreach_adjusted_score_avg_previous": 45.7
       },
       "data_quality": {
-        "needs_company_mapping_current": 2642,
-        "needs_company_mapping_previous": 2614,
-        "needs_company_mapping_delta": 28,
-        "business_classification_coverage_current": 99.1,
-        "confirmed_geographic_signals_current": 3855
+        "needs_company_mapping_current": 2684,
+        "needs_company_mapping_previous": 2642,
+        "needs_company_mapping_delta": 42,
+        "business_classification_coverage_current": 99.0,
+        "confirmed_geographic_signals_current": 3961
       },
       "manual_activity": {
         "manual_activity_available": false
       }
     },
     "strategy_mix": {
-      "new_latam_usd_connections": 30,
-      "new_us_nearshore_connections": 5,
-      "new_spain_eu_connections": 2,
-      "new_global_staffing_connections": 16,
-      "new_global_opportunity_connections": 80,
-      "primary_focus_new_connections": 52,
-      "primary_focus_weekly_pace": 52.0,
-      "europe_exploratory_new_connections": 2,
-      "europe_exploratory_period_actual": 2,
-      "europe_exploratory_weekly_pace": 2.0,
+      "new_latam_usd_connections": 82,
+      "new_us_nearshore_connections": 11,
+      "new_spain_eu_connections": 0,
+      "new_global_staffing_connections": 22,
+      "new_global_opportunity_connections": 159,
+      "primary_focus_new_connections": 127,
+      "primary_focus_weekly_pace": 59.3,
+      "europe_exploratory_new_connections": 4,
+      "europe_exploratory_period_actual": 4,
+      "europe_exploratory_weekly_pace": 1.9,
       "europe_exploratory_weekly_target_min": 5,
       "europe_exploratory_weekly_target_max": 10,
-      "europe_exploratory_period_target_min": 5.0,
-      "europe_exploratory_period_target_max": 10.0,
+      "europe_exploratory_period_target_min": 10.7,
+      "europe_exploratory_period_target_max": 21.4,
       "europe_exploratory_pace_status": "BELOW_TARGET",
-      "unclassified_new_connections": 151,
-      "unclassified_share": 0.7366,
-      "actual_primary_share": 0.963,
-      "actual_europe_share": 0.037,
+      "unclassified_new_connections": 309,
+      "unclassified_share": 0.7023,
+      "actual_primary_share": 0.9695,
+      "actual_europe_share": 0.0305,
       "target_primary_share": 0.9,
       "target_europe_share": 0.1,
       "strategy_mix_status": "TOO_LITTLE_EU",
@@ -1242,23 +1254,23 @@
       },
       {
         "title": "New Connections",
-        "period_actual": 205,
-        "weekly_pace_actual": 205.0,
+        "period_actual": 440,
+        "weekly_pace_actual": 205.3,
         "weekly_target_min": 20,
         "weekly_target_max": 40,
-        "value": "205.0/wk (period total 205)",
+        "value": "205.3/wk (period total 440)",
         "sub": "target 20-40/wk",
         "status": "AHEAD"
       },
       {
         "title": "Gross New vs Net Growth",
-        "value": "gross 205 / net +178",
-        "sub": "Removed/lost/changed estimate: 27. Gross new connections can be higher than net growth when some prior connections disappear, are removed, or exports change."
+        "value": "gross 440 / net +385",
+        "sub": "Removed/lost/changed estimate: 55. Gross new connections can be higher than net growth when some prior connections disappear, are removed, or exports change."
       },
       {
         "title": "Strategy Mix Status",
         "value": "TOO_LITTLE_EU",
-        "sub": "Primary LATAM/USD 96% / Europe 4% (target 90/10)",
+        "sub": "Primary LATAM/USD 97% / Europe 3% (target 90/10)",
         "status": "TOO_LITTLE_EU"
       },
       {
@@ -1269,45 +1281,46 @@
       },
       {
         "title": "Reactivation Movement",
-        "value": 166,
+        "value": 384,
         "sub": "new conversations this period",
         "status": "AHEAD"
       },
       {
         "title": "Untapped Activated",
-        "value": 21,
-        "status": "AHEAD"
+        "value": 37,
+        "status": "ON_TRACK"
       },
       {
-        "title": "Needs My Response",
-        "value": 90
+        "title": "Urgent Replies",
+        "value": 3,
+        "sub": "1 active-process / 46 non-urgent / 42 courtesy (raw Needs My Response 92) - same triage as Daily Outreach"
       },
       {
         "title": "Needs Company Mapping",
-        "value": 2642,
-        "delta": 28
+        "value": 2684,
+        "delta": 42
       }
     ],
     "charts": {
       "weekly_target_vs_actual": [
         {
           "label": "New Connections",
-          "actual": 205.0,
-          "period_actual": 205,
+          "actual": 205.3,
+          "period_actual": 440,
           "target_min": 20,
           "target_max": 40
         },
         {
           "label": "Reactivation",
-          "actual": 166.0,
-          "period_actual": 166,
+          "actual": 179.2,
+          "period_actual": 384,
           "target_min": 15,
           "target_max": 25
         },
         {
           "label": "Europe Exploratory",
-          "actual": 2.0,
-          "period_actual": 2,
+          "actual": 1.9,
+          "period_actual": 4,
           "target_min": 5,
           "target_max": 10
         }
@@ -1315,7 +1328,7 @@
       "strategy_mix": [
         {
           "label": "Primary LATAM/USD (actual)",
-          "value": 0.963
+          "value": 0.9695
         },
         {
           "label": "Primary LATAM/USD (target)",
@@ -1323,7 +1336,7 @@
         },
         {
           "label": "Europe Exploratory (actual)",
-          "value": 0.037
+          "value": 0.0305
         },
         {
           "label": "Europe Exploratory (target)",
@@ -1333,51 +1346,59 @@
       "persona_growth": [
         {
           "label": "Recruiters",
-          "value": 36.0,
-          "period_actual": 36
+          "value": 34.5,
+          "period_actual": 74
         },
         {
           "label": "Talent Acquisition",
-          "value": 78.0,
-          "period_actual": 78
+          "value": 87.7,
+          "period_actual": 188
         },
         {
           "label": "Hiring Managers",
-          "value": 1.0,
-          "period_actual": 1
+          "value": 0.0,
+          "period_actual": 0
         },
         {
           "label": "Data Leaders",
-          "value": 6.0,
-          "period_actual": 6
+          "value": 4.7,
+          "period_actual": 10
         },
         {
           "label": "Data Peers",
-          "value": 6.0,
-          "period_actual": 6
+          "value": 0.9,
+          "period_actual": 2
         },
         {
           "label": "Executives",
-          "value": 3.0,
-          "period_actual": 3
+          "value": 2.8,
+          "period_actual": 6
         }
       ],
       "lead_pipeline_movement": [
         {
-          "label": "Needs My Response",
-          "value": 90
+          "label": "Urgent Replies",
+          "value": 3
+        },
+        {
+          "label": "Actionable Reply Obligations",
+          "value": 50
+        },
+        {
+          "label": "Needs My Response (raw)",
+          "value": 92
         },
         {
           "label": "Hot Reactivation",
-          "value": 262
+          "value": 273
         },
         {
           "label": "Warm Reactivation",
-          "value": 1131
+          "value": 1147
         },
         {
           "label": "Follow-ups Due",
-          "value": 1498
+          "value": 1579
         },
         {
           "label": "Dormant Warm",
@@ -1387,19 +1408,19 @@
       "untapped_movement": [
         {
           "label": "High-Value Untapped",
-          "value": 21
+          "value": 26
         },
         {
           "label": "Activated This Week",
-          "value": 21
+          "value": 37
         },
         {
           "label": "New Not Contacted Yet",
-          "value": 84
+          "value": 137
         },
         {
           "label": "Never Contacted Backlog",
-          "value": 7286
+          "value": 7291
         }
       ],
       "weekly_comparison": [
@@ -1564,6 +1585,15 @@
           "needs_my_response_current": 90,
           "untapped_activated_this_week": 21,
           "needs_company_mapping_delta": 28
+        },
+        {
+          "week_label": "Week 20",
+          "gross_new_connections": 440,
+          "net_connection_growth": 385,
+          "new_recruiters": 74,
+          "needs_my_response_current": 92,
+          "untapped_activated_this_week": 37,
+          "needs_company_mapping_delta": 42
         }
       ]
     },
@@ -1573,12 +1603,16 @@
         "message": "Connection growth is above weekly pace. Keep quality control."
       },
       {
+        "rule": "multi_week_baseline_period",
+        "message": "Because this is a baseline catch-up period, use weekly pace instead of raw total."
+      },
+      {
         "rule": "europe_share_below_5",
         "message": "Advisory: LATAM/USD allocation is healthy. Optionally add a small Spain/EU exploratory block for 2027 positioning — do not reduce LATAM/USD focus."
       },
       {
         "rule": "needs_my_response_high",
-        "message": "Reply queue is becoming a bottleneck. Clear Needs My Response before adding more new contacts."
+        "message": "Reply queue: 3 urgent + 1 active-process replies today, 46 non-urgent obligations to clear this week (42 courtesy/low-priority threads are not tasks). Keep new connection requests selective until these are cleared."
       },
       {
         "rule": "classification_backlog_increased",
@@ -1586,7 +1620,7 @@
       }
     ],
     "next_week_recommendations": [
-      "Next week: keep 80-90% effort on LATAM/USD. Prioritize 15-25 Lead Reactivation contacts (currently 90 awaiting your response), 10-20 Untapped LATAM recruiters/TA (currently 21 high-value untapped), and 20-40 new recruiter/TA connections. Keep Spain/EU to 5-10 exploratory contacts."
+      "Next week: keep 80-90% effort on LATAM/USD. Prioritize 15-25 Lead Reactivation contacts (3 urgent, 1 active-process and 46 non-urgent replies owed; 107 USD follow-ups due now), 10-20 Untapped LATAM recruiters/TA (currently 26 high-value untapped), and 20-40 new recruiter/TA connections. Keep Spain/EU to 5-10 exploratory contacts."
     ],
     "weekly_history": [
       {
@@ -2409,13 +2443,59 @@
         "overall_status": "ON_TRACK",
         "diagnosis_summary": "Connection growth is above weekly pace. Keep quality control. | Advisory: LATAM/USD allocation is healthy. Optionally add a small Spain/EU exploratory block for 2027 positioning — do not reduce LATAM/USD focus. | Reply queue is becoming a bottleneck. Clear Needs My Response before adding more new contacts. | Keep the 90/10 outreach strategy. Spend Sunday mapping the top new unresolved companies before planning next week.",
         "recommendation": "Next week: keep 80-90% effort on LATAM/USD. Prioritize 15-25 Lead Reactivation contacts (currently 90 awaiting your response), 10-20 Untapped LATAM recruiters/TA (currently 21 high-value untapped), and 20-40 new recruiter/TA connections. Keep Spain/EU to 5-10 exploratory contacts.",
-        "total_connections_previous": "14034",
-        "total_connections_current": "14212",
+        "total_connections_previous": 14034.0,
+        "total_connections_current": 14212.0,
         "new_data_leaders": 6.0,
-        "latam_usd_delta": "19",
-        "us_canada_delta": "8",
-        "spain_eu_delta": "-1",
-        "global_opportunity_delta": "77"
+        "latam_usd_delta": 19.0,
+        "us_canada_delta": 8.0,
+        "spain_eu_delta": -1.0,
+        "global_opportunity_delta": 77.0
+      },
+      {
+        "available": true,
+        "snapshot_number": 20,
+        "week_key": "week_4",
+        "primary_focus": "Follow-up + conversion + cleanup",
+        "current_snapshot_date": "2026-11-30",
+        "previous_snapshot_date": "2026-11-15",
+        "period_days": 15,
+        "period_weeks": 2.14,
+        "baseline_available": true,
+        "new_connections_target_min": 20,
+        "new_connections_target_max": 40,
+        "reactivation_target_min": 15,
+        "reactivation_target_max": 25,
+        "untapped_outreach_target_min": 10,
+        "untapped_outreach_target_max": 20,
+        "europe_exploratory_target_min": 5,
+        "europe_exploratory_target_max": 10,
+        "gross_new_connections": 440,
+        "net_connection_growth": 385,
+        "connection_churn_or_removed_estimate": 55,
+        "new_recruiters": 74,
+        "new_talent_acquisition": 188,
+        "new_hiring_managers": 0,
+        "new_conversations_started": 384,
+        "needs_my_response_current": 92,
+        "needs_my_response_delta": 2,
+        "hot_reactivation_delta": 11,
+        "warm_reactivation_delta": 16,
+        "untapped_activated_this_week": 37,
+        "needs_company_mapping_delta": 42,
+        "actual_primary_share": 0.9695,
+        "actual_europe_share": 0.0305,
+        "strategy_mix_status": "TOO_LITTLE_EU",
+        "classification_risk_status": "CLASSIFICATION_BACKLOG_INCREASED",
+        "overall_status": "ON_TRACK",
+        "diagnosis_summary": "Connection growth is above weekly pace. Keep quality control. | Because this is a baseline catch-up period, use weekly pace instead of raw total. | Advisory: LATAM/USD allocation is healthy. Optionally add a small Spain/EU exploratory block for 2027 positioning — do not reduce LATAM/USD focus. | Reply queue: 3 urgent + 1 active-process replies today, 46 non-urgent obligations to clear this week (42 courtesy/low-priority threads are not tasks). Keep new connection requests selective until these are cleared. | Keep the 90/10 outreach strategy. Spend Sunday mapping the top new unresolved companies before planning next week.",
+        "recommendation": "Next week: keep 80-90% effort on LATAM/USD. Prioritize 15-25 Lead Reactivation contacts (3 urgent, 1 active-process and 46 non-urgent replies owed; 107 USD follow-ups due now), 10-20 Untapped LATAM recruiters/TA (currently 26 high-value untapped), and 20-40 new recruiter/TA connections. Keep Spain/EU to 5-10 exploratory contacts.",
+        "total_connections_previous": 14212.0,
+        "total_connections_current": 14597.0,
+        "new_data_leaders": 10.0,
+        "latam_usd_delta": 78.0,
+        "us_canada_delta": 8.0,
+        "spain_eu_delta": -2.0,
+        "global_opportunity_delta": 150.0
       }
     ],
     "by_week": {

@@ -1,120 +1,119 @@
 ﻿persona,strategic_market,count
-Analytics Engineer,UNKNOWN,5
-Analytics Engineer,US_CANADA_NEARSHORE,2
+Analytics Engineer,UNKNOWN,6
 Analytics Engineer,BRAZIL,1
+Analytics Engineer,US_CANADA_NEARSHORE,1
 BI Analyst,UNKNOWN,11
 BI Analyst,BRAZIL,1
-BI Analyst,US_CANADA_NEARSHORE,1
-Consultant,UNKNOWN,648
-Consultant,EUROPE,40
+Consultant,UNKNOWN,662
+Consultant,EUROPE,42
 Consultant,BRAZIL,31
-Consultant,LATAM_USD,25
-Consultant,US_CANADA_NEARSHORE,17
-Consultant,SPAIN_EU,13
-Data Analyst,UNKNOWN,203
-Data Analyst,BRAZIL,22
+Consultant,LATAM_USD,27
+Consultant,US_CANADA_NEARSHORE,18
+Consultant,SPAIN_EU,14
+Data Analyst,UNKNOWN,200
+Data Analyst,BRAZIL,23
 Data Analyst,US_CANADA_NEARSHORE,6
 Data Analyst,LATAM_USD,2
 Data Analyst,SPAIN_EU,2
-Data Engineer,UNKNOWN,464
-Data Engineer,BRAZIL,101
+Data Engineer,UNKNOWN,459
+Data Engineer,BRAZIL,99
 Data Engineer,LATAM_USD,12
 Data Engineer,US_CANADA_NEARSHORE,10
 Data Engineer,EUROPE,8
-Data Engineer,SPAIN_EU,4
-Data Engineering Manager,UNKNOWN,14
+Data Engineer,SPAIN_EU,3
+Data Engineering Manager,UNKNOWN,12
 Data Engineering Manager,BRAZIL,4
 Data Engineering Manager,EUROPE,1
-Data Scientist,UNKNOWN,110
+Data Scientist,UNKNOWN,113
 Data Scientist,BRAZIL,19
 Data Scientist,US_CANADA_NEARSHORE,4
-Data Scientist,LATAM_USD,3
 Data Scientist,EUROPE,2
-Data Scientist,SPAIN_EU,1
-Director,UNKNOWN,399
-Director,BRAZIL,50
-Director,LATAM_USD,39
+Data Scientist,LATAM_USD,2
+Data Scientist,SPAIN_EU,2
+Director,UNKNOWN,411
+Director,BRAZIL,49
+Director,LATAM_USD,40
 Director,EUROPE,29
 Director,US_CANADA_NEARSHORE,9
 Director,SPAIN_EU,7
 Engineering Manager,UNKNOWN,1
-Executive,UNKNOWN,329
-Executive,BRAZIL,18
-Executive,EUROPE,9
+Executive,UNKNOWN,332
+Executive,BRAZIL,17
+Executive,EUROPE,10
 Executive,LATAM_USD,7
 Executive,US_CANADA_NEARSHORE,4
 Executive,SPAIN_EU,2
-Founder,UNKNOWN,191
-Founder,EUROPE,7
+Founder,UNKNOWN,190
+Founder,EUROPE,6
 Founder,BRAZIL,2
 Founder,US_CANADA_NEARSHORE,2
 Founder,LATAM_USD,1
-HR,UNKNOWN,1263
+HR,UNKNOWN,1303
 HR,BRAZIL,75
-HR,LATAM_USD,58
-HR,US_CANADA_NEARSHORE,16
-HR,SPAIN_EU,15
+HR,LATAM_USD,70
+HR,US_CANADA_NEARSHORE,17
+HR,SPAIN_EU,16
 HR,EUROPE,13
 Head of Data,UNKNOWN,69
-Head of Data,BRAZIL,11
+Head of Data,BRAZIL,12
 Head of Data,EUROPE,4
 Head of Data,US_CANADA_NEARSHORE,2
 Head of Data,LATAM_USD,1
-Hiring Manager,UNKNOWN,48
+Hiring Manager,UNKNOWN,47
 Hiring Manager,BRAZIL,23
 Hiring Manager,EUROPE,6
 Hiring Manager,US_CANADA_NEARSHORE,6
 Hiring Manager,SPAIN_EU,1
-Machine Learning / AI,UNKNOWN,12
+Machine Learning / AI,UNKNOWN,11
 Machine Learning / AI,BRAZIL,3
 Machine Learning / AI,EUROPE,3
 Machine Learning / AI,LATAM_USD,1
-Operations,UNKNOWN,70
+Operations,UNKNOWN,71
 Operations,US_CANADA_NEARSHORE,8
+Operations,BRAZIL,7
 Operations,LATAM_USD,7
-Operations,BRAZIL,6
 Operations,EUROPE,5
-Other,UNKNOWN,4512
-Other,BRAZIL,494
-Other,LATAM_USD,216
-Other,EUROPE,157
-Other,US_CANADA_NEARSHORE,153
-Other,SPAIN_EU,71
+Other,UNKNOWN,4607
+Other,BRAZIL,499
+Other,LATAM_USD,224
+Other,EUROPE,162
+Other,US_CANADA_NEARSHORE,151
+Other,SPAIN_EU,73
 Partner,UNKNOWN,21
 Partner,LATAM_USD,1
 Partner,SPAIN_EU,1
 Product,UNKNOWN,64
-Product,BRAZIL,16
+Product,BRAZIL,17
 Product,US_CANADA_NEARSHORE,3
 Product,EUROPE,2
 Product,SPAIN_EU,1
-Project / Program Manager,UNKNOWN,98
+Project / Program Manager,UNKNOWN,99
 Project / Program Manager,BRAZIL,17
-Project / Program Manager,EUROPE,7
 Project / Program Manager,US_CANADA_NEARSHORE,7
+Project / Program Manager,EUROPE,6
 Project / Program Manager,LATAM_USD,4
-Project / Program Manager,SPAIN_EU,2
-Recruiter,UNKNOWN,1532
-Recruiter,LATAM_USD,72
+Project / Program Manager,SPAIN_EU,1
+Recruiter,UNKNOWN,1570
+Recruiter,LATAM_USD,79
 Recruiter,BRAZIL,51
-Recruiter,US_CANADA_NEARSHORE,37
+Recruiter,US_CANADA_NEARSHORE,38
 Recruiter,EUROPE,32
-Recruiter,SPAIN_EU,10
-Software Engineer,UNKNOWN,111
+Recruiter,SPAIN_EU,11
+Software Engineer,UNKNOWN,113
 Software Engineer,BRAZIL,20
 Software Engineer,US_CANADA_NEARSHORE,7
 Software Engineer,EUROPE,5
 Software Engineer,LATAM_USD,3
 Software Engineer,SPAIN_EU,2
-Sourcer,UNKNOWN,87
+Sourcer,UNKNOWN,98
 Sourcer,EUROPE,6
 Sourcer,US_CANADA_NEARSHORE,5
 Sourcer,BRAZIL,4
 Sourcer,LATAM_USD,3
 Sourcer,SPAIN_EU,1
-Talent Acquisition,UNKNOWN,1469
-Talent Acquisition,LATAM_USD,138
-Talent Acquisition,BRAZIL,54
-Talent Acquisition,SPAIN_EU,39
+Talent Acquisition,UNKNOWN,1576
+Talent Acquisition,LATAM_USD,154
+Talent Acquisition,BRAZIL,61
+Talent Acquisition,SPAIN_EU,42
 Talent Acquisition,EUROPE,35
-Talent Acquisition,US_CANADA_NEARSHORE,23
+Talent Acquisition,US_CANADA_NEARSHORE,24

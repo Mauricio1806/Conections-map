@@ -1,5 +1,5 @@
 ﻿metric,previous_value,current_value,absolute_delta
-total_connections,14034.0,14212,178.0
-needs_my_response,,90,
-needs_company_mapping,2614.0,2642,28.0
-top_priority_contacts,338.0,335,-3.0
+total_connections,14212.0,14597,385.0
+needs_my_response,,92,
+needs_company_mapping,2642.0,2684,42.0
+top_priority_contacts,335.0,356,21.0

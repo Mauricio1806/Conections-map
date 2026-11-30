@@ -171,7 +171,7 @@ function safeRender(name, fn) {
 // into the same global D object every render function already reads from —
 // render functions themselves are unchanged, they just see D populated
 // incrementally instead of all at once.
-const BUILD_TS = '1794871848';
+const BUILD_TS = '1796082713';
 
 function _dataPathVariants(relPath) {
   return [
@@ -837,8 +837,14 @@ function renderOverview() {
       lrRow.innerHTML = [
         makeRouteCard('This Week Queue',   lr.this_week_count           || 0, 'action target', 'good',
           { pageId: 'leads', applyFn: 'applyLeadKpiFilter', applyArgs: ['this_week'], label: 'Executive card: This Week Queue', resetFn: 'resetLeadFilters' }),
-        makeRouteCard('Needs My Response', lr.needs_my_response         || 0, 'reply now',     'bad',
-          { pageId: 'leads', applyFn: 'applyLeadKpiFilter', applyArgs: ['needs_response_all'], label: 'Executive card: Needs Reply', resetFn: 'resetLeadFilters' }),
+        (lr.operational_triage
+          ? makeRouteCard('Urgent Replies', lr.operational_triage.urgent_replies || 0,
+              (lr.operational_triage.active_process_actions || 0) + ' active-process · ' + (lr.operational_triage.nonurgent_reply_obligations || 0)
+                + ' non-urgent · ' + (lr.operational_triage.courtesy_low_priority || 0) + ' courtesy (of ' + (lr.needs_my_response || 0) + ' raw)',
+              (lr.operational_triage.urgent_replies ? 'bad' : ''),
+              { pageId: 'daily', applyFn: 'doShowKpi', applyArgs: ['urgent'], label: 'Executive card: Urgent Replies', resetFn: 'doResetFilters' })
+          : makeRouteCard('Needs My Response', lr.needs_my_response         || 0, 'reply now',     'bad',
+              { pageId: 'leads', applyFn: 'applyLeadKpiFilter', applyArgs: ['needs_response_all'], label: 'Executive card: Needs Reply', resetFn: 'resetLeadFilters' })),
         makeRouteCard('Hot Reactivation',  lr.hot_reactivation_leads    || lr.hot_leads  || 0, 'positive signal + recruiter', 'good',
           { pageId: 'leads', applyFn: 'applyLeadKpiFilter', applyArgs: ['hot_reactivation'], label: 'Executive card: Hot Reactivation', resetFn: 'resetLeadFilters' }),
         makeRouteCard('Warm Reactivation', lr.warm_reactivation_leads   || lr.warm_leads || 0, 'opportunity signals', 'warn',
@@ -3687,7 +3693,27 @@ function _historyRowToEvolutionShape(row) {
 }
 
 function _weeklyHistoryLabel(row) {
-  return (row.previous_snapshot_date || '—') + ' → ' + (row.current_snapshot_date || '—');
+  const days = Number(row.period_days);
+  const span = (days && days > 10) ? ' (' + days + '-day period)' : '';
+  return (row.previous_snapshot_date || '—') + ' → ' + (row.current_snapshot_date || '—') + span;
+}
+
+// Observed-interval line: period length, weekly-normalised pace, coverage.
+function _weeklyPeriodText(evo, historyRow) {
+  const p = (evo && evo.period) || {};
+  let days = p.period_days, weeks = p.period_weeks, gross = p.gross_new_connections, net = p.net_growth;
+  if (!p.available && historyRow) {
+    days = Number(historyRow.period_days) || null; weeks = Number(historyRow.period_weeks) || null;
+    gross = historyRow.gross_new_connections; net = historyRow.net_connection_growth;
+  }
+  if (!days) return '';
+  const pace = v => (v === null || v === undefined || v === '') ? '—' : (Math.round(Number(v) / (days / 7) * 10) / 10).toLocaleString();
+  let t = 'Observed interval: ' + days + ' days (' + weeks + ' weeks)';
+  if (gross !== null && gross !== undefined && gross !== '') {
+    t += ' · gross new ' + fmt(Number(gross)) + ' (' + pace(gross) + '/week) · net ' + (Number(net) >= 0 ? '+' : '') + fmt(Number(net)) + ' (' + pace(net) + '/week)';
+  }
+  if (days > 10) t += ' · Coverage: single multi-week interval — weeks inside it are unobserved (not zero); no intermediate snapshot was fabricated.';
+  return t;
 }
 
 // "All available weeks / cumulative view" — sums additive fields across
@@ -3760,6 +3786,8 @@ window.applyWeeklyWeekFilter = function(value) {
   if (labelEl) labelEl.textContent =
     'Current Snapshot: ' + (evolutionShape.current_snapshot_label || '—') +
     '   |   Previous Snapshot: ' + (evolutionShape.previous_snapshot_label || '—');
+  const periodText = value === 'cumulative' ? '' : _weeklyPeriodText(evolutionShape, historyRow);
+  if (noteEl && periodText) noteEl.textContent = (noteEl.textContent ? noteEl.textContent + ' ' : '') + periodText;
 
   _renderWeeklyCardsFromEvolution(evolutionShape);
   renderSundayStrategyReview(historyRow, prevRow);
@@ -4191,7 +4219,12 @@ function renderPlanExecSummary() {
   const focusEl = document.getElementById('plan-exec-summary');
 
   const priorities = [];
-  if ((leads.needs_my_response_current || 0) > 0) {
+  if (leads.triage_available) {
+    if ((leads.urgent_replies_current || 0) > 0) priorities.push('Reply to ' + leads.urgent_replies_current + ' genuinely urgent conversation' + (leads.urgent_replies_current === 1 ? '' : 's') + ' today');
+    if ((leads.active_process_actions_current || 0) > 0) priorities.push('Answer ' + leads.active_process_actions_current + ' active-process (CV/interview) repl' + (leads.active_process_actions_current === 1 ? 'y' : 'ies'));
+    if ((leads.nonurgent_reply_obligations_current || 0) > 0) priorities.push('Clear ' + leads.nonurgent_reply_obligations_current + ' non-urgent reply obligations across the week');
+    if ((leads.followups_due_now_current || 0) > 0) priorities.push('Send 3/day of the ' + leads.followups_due_now_current + ' USD follow-ups due now');
+  } else if ((leads.needs_my_response_current || 0) > 0) {
     priorities.push('Reply to ' + leads.needs_my_response_current + ' pending Needs My Response contacts');
   }
   if ((untapped.high_value_untapped_current || 0) > 0) {
@@ -5728,6 +5761,10 @@ window.applyMeqKpiFilter = function(key) {
 // ══════════════════════════════════════════════════════════════════════════
 const DO_PAGE_SIZE = 50;
 const DO_DRAFT_KEY = 'daily_outreach_draft_v1';
+// Draft entry: { aid, type, type_label, date, exported (bool), exported_at }.
+// aid = '<row id>|<YYYY-MM-DD>|<TYPE>' — identical to the action_id that
+// src/daily_outreach.py computes for rows in the private manual log, so a
+// tick that is already logged is recognised and never exported twice.
 let doState = { kpi: null, queue: 'REPLY_NOW', page: 1 };
 let doFiltered = [];
 let doById = {};
@@ -5751,7 +5788,9 @@ const DO_KPI_FILTERS = {
   urgent:           { label: 'Urgent Replies', sub: 'Recent conversations where I owe a reply', match: r => doHasTag(r, 'urgent') && doInQueue(r, 'REPLY_NOW') },
   interview:        { label: 'Active Interview Actions', sub: 'Interview steps in recent conversations', match: r => doHasTag(r, 'interview') },
   cv_salary_call:   { label: 'CV / Salary / Call Requests', sub: 'Recent CV, availability, salary or call asks', match: r => doHasTag(r, 'cv_salary_call') },
-  followup_due:     { label: 'High-Value Follow-ups Due', sub: 'USD-fit recruiter follow-ups due today or overdue', match: r => doInQueue(r, 'USD_FOLLOWUP') && doIsDue(r) },
+  followup_due:     { label: 'USD Follow-ups Due Now', sub: 'Last message ≤90 days, due today or overdue — the daily follow-up queue', match: r => doInQueue(r, 'USD_FOLLOWUP') && doIsDue(r) && doHasTag(r, 'fu_now') },
+  followup_month:   { label: 'USD Follow-ups This Month', sub: 'Last message 91–180 days — schedule across the month', match: r => doInQueue(r, 'USD_FOLLOWUP') && doHasTag(r, 'fu_month') },
+  keep_warm:        { label: 'Keep-Warm Follow-up Backlog', sub: 'Older than 180 days or dormant/soft-closed — not urgent', match: r => doInQueue(r, 'USD_FOLLOWUP') && doHasTag(r, 'keep_warm') },
   nc_recruiter:     { label: 'Never-Contacted Recruiters', sub: 'Same population as Untapped Network', match: r => doHasTag(r, 'nc_recruiter') },
   nc_ta:            { label: 'Never-Contacted Talent Acquisition', sub: 'Same population as Untapped Network', match: r => doHasTag(r, 'nc_ta') },
   high_fit_usd:     { label: 'High-Fit USD Leads (actionable)', sub: '', match: r => doHasTag(r, 'high_fit_usd') && (r.q || []).length > 0 },
@@ -5773,6 +5812,13 @@ const DO_CAT_STYLE = {
 function doLoadDraft() {
   try { return JSON.parse(localStorage.getItem(DO_DRAFT_KEY) || '{}') || {}; } catch (_) { return {}; }
 }
+function doActionId(rowId, date, type) { return rowId + '|' + date + '|' + type; }
+function doIsLogged(r, aid) { return !!(r && r.manual && (r.manual.aids || []).indexOf(aid) >= 0); }
+function doUnexportedIds() { return Object.keys(doDraft).filter(id => !doDraft[id].exported); }
+function doExportedPendingIds() { return Object.keys(doDraft).filter(id => doDraft[id].exported); }
+window.addEventListener('beforeunload', function(e) {
+  if (doUnexportedIds().length) { e.preventDefault(); e.returnValue = ''; return ''; }
+});
 function doSaveDraft(d) {
   try { localStorage.setItem(DO_DRAFT_KEY, JSON.stringify(d)); } catch (_) { /* private mode: draft stays in memory only */ }
 }
@@ -5785,6 +5831,9 @@ function doCatBadge(cat) {
 function doEvidenceBadge(r) {
   if (r.manual) {
     return '<span class="do-ev do-ev-manual" title="From the private manual log">Logged: ' + doEsc(r.manual.label) + ' ' + doEsc(r.manual.date || '') + '</span>';
+  }
+  if (doDraft[r.id] && doDraft[r.id].exported) {
+    return '<span class="do-ev do-ev-draft" title="Downloaded as CSV — append it to the manual log and rerun the pipeline to record it">Exported, not yet logged: ' + doEsc(doDraft[r.id].type_label) + '</span>';
   }
   if (doDraft[r.id]) {
     return '<span class="do-ev do-ev-draft" title="Ticked in this browser only — download and add to the manual log to record it">Draft (not saved): ' + doEsc(doDraft[r.id].type_label) + '</span>';
@@ -5848,7 +5897,9 @@ window.doToggleDone = function(id, checked) {
   if (!r) return;
   if (checked) {
     const t = doDefaultActionType(r);
-    doDraft[id] = { type: t[0], type_label: t[1], date: doToday() };
+    const date = doToday();
+    const aid = doActionId(id, date, t[0]);
+    if (!doIsLogged(r, aid)) doDraft[id] = { aid: aid, type: t[0], type_label: t[1], date: date, exported: false };
   } else {
     delete doDraft[id];
   }
@@ -5868,20 +5919,27 @@ window.doDownloadDraft = function() {
                 'status', 'last_reply_date', 'next_action', 'next_action_date', 'usd_signal', 'latam_signal',
                 'timezone_signal', 'notes_private'];
   const lines = [cols.join(',')];
-  Object.keys(doDraft).forEach(id => {
+  const exportedNow = [];
+  doUnexportedIds().forEach(id => {
     const r = doById[id]; const d = doDraft[id];
-    if (!r) return;
+    if (!r || doIsLogged(r, d.aid || doActionId(id, d.date, d.type))) return;
+    exportedNow.push(id);
     const next = new Date(d.date + 'T00:00:00');
     next.setDate(next.getDate() + (d.type === 'FIRST_MESSAGE' ? 7 : 5));
     lines.push([d.date, r.name, r.url || '', r.company || '', 'daily_outreach', r.market || '', d.type, 'SENT', '',
                 'Follow up if no reply', doIso(next), r.usd ? 'TRUE' : '', '', '', ''].map(doCsvCell).join(','));
   });
+  if (!exportedNow.length) return;
   const blob = new Blob(['﻿' + lines.join('\n') + '\n'], { type: 'text/csv;charset=utf-8' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
   a.download = 'recruiter_outreach_log_rows_' + doToday() + '.csv';
   document.body.appendChild(a); a.click(); document.body.removeChild(a);
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  const stamp = new Date().toISOString();
+  exportedNow.forEach(id => { doDraft[id].exported = true; doDraft[id].exported_at = stamp; });
+  doSaveDraft(doDraft);
+  doRenderTracking(); doRenderTable(); doRenderTop();
 };
 
 window.doClearDraft = function() {
@@ -5895,7 +5953,8 @@ function doRenderTracking() {
   if (!el) return;
   const s = X.summary || {};
   const ml = X.manual_log || {};
-  const nDraft = Object.keys(doDraft).length;
+  const nDraft = doUnexportedIds().length;
+  const nExported = doExportedPendingIds().length;
   const types = Object.entries(ml.action_types || {}).map(kv => '<code>' + doEsc(kv[0]) + '</code> ' + doEsc(kv[1])).join(' · ');
   el.innerHTML =
     '<div class="do-track-grid">'
@@ -5904,16 +5963,18 @@ function doRenderTracking() {
     + '<div><div class="card-title">Completed this week (logged)</div><div class="card-value">' + (s.completed_this_week == null ? 'Not recorded' : fmt(s.completed_this_week)) + '</div>'
     + '<div class="card-sub">Only actions in the manual log count as completed.</div></div>'
     + '<div><div class="card-title">Unsaved draft in this browser</div><div class="card-value">' + nDraft + '</div>'
-    + '<div class="card-sub">Ticks in the “Done?” column. Not saved anywhere until you add them to the log.</div></div>'
+    + '<div class="card-sub">Ticks not yet downloaded. You will be warned before leaving the page.</div></div>'
+    + '<div><div class="card-title">Exported, awaiting the log</div><div class="card-value">' + nExported + '</div>'
+    + '<div class="card-sub">Downloaded rows become “Logged” after you append them and rerun the pipeline.</div></div>'
     + '</div>'
     + '<div class="do-track-actions">'
-    + '<button class="btn-ghost" onclick="doDownloadDraft()"' + (nDraft ? '' : ' disabled') + '>Download draft as CSV rows</button> '
-    + '<button class="btn-ghost" onclick="doClearDraft()"' + (nDraft ? '' : ' disabled') + '>Clear draft</button>'
+    + '<button class="btn-ghost" onclick="doDownloadDraft()"' + (nDraft ? '' : ' disabled') + '>Download ' + nDraft + ' new draft row' + (nDraft === 1 ? '' : 's') + ' as CSV</button> '
+    + '<button class="btn-ghost" onclick="doClearDraft()"' + ((nDraft || nExported) ? '' : ' disabled') + '>Clear draft</button>'
     + '</div>'
     + '<p class="do-hint" style="margin-top:0.6rem">Workflow: send messages yourself on LinkedIn &rarr; tick “Done?” &rarr; download the CSV rows &rarr; append them to <code>data/manual/recruiter_outreach_log.csv</code> (add private notes there; they are never published) &rarr; rerun the pipeline. '
     + 'This page is static (GitHub Pages) and cannot save CRM actions by itself.</p>'
     + '<p class="do-hint"><strong>message_type values:</strong> ' + types + '</p>'
-    + '<p class="do-hint">Legend: <span class="do-ev do-ev-manual">Logged</span> from the manual log · <span class="do-ev do-ev-draft">Draft (not saved)</span> ticked here only · <span class="do-ev do-ev-inferred">Recommended</span> inferred suggestion, not done.</p>';
+    + '<p class="do-hint">Legend: <span class="do-ev do-ev-inferred">Recommended</span> inferred suggestion, not done · <span class="do-ev do-ev-draft">Draft (not saved)</span> ticked here only · <span class="do-ev do-ev-draft">Exported, not yet logged</span> downloaded, append to the log · <span class="do-ev do-ev-manual">Logged</span> from the manual log (the only state counted as completed). Each action has a stable ID (contact · date · type), so the same action is never exported or counted twice.</p>';
 }
 
 function doRenderSummary() {
@@ -5931,6 +5992,18 @@ function doRenderSummary() {
     + makeCard('Due Today / Overdue', dueNow, overdue + ' overdue', overdue ? 'warn' : '')
     + makeCard('Actions Completed (logged)', s.completed_today == null ? 'Not recorded' : s.completed_today,
                s.completed_today == null ? 'No rows in the private manual log' : 'Today, from the manual log');
+  const t = X.reply_triage || {};
+  const f = X.followup_triage || {};
+  const ft = f.by_tier || {};
+  const el = document.getElementById('do-triage');
+  if (el && t.raw_needs_my_response != null) {
+    el.innerHTML =
+        makeCard('Genuinely Urgent Replies', t.urgent_replies, 'Owe a reply today — same engine as the Action Plan', t.urgent_replies ? 'bad' : '')
+      + makeCard('Active-Process Replies', t.active_process_actions, 'Reply owed inside a live CV/interview process')
+      + makeCard('Non-urgent Reply Obligations', t.nonurgent_reply_obligations, 'Clear during the week')
+      + makeCard('Courtesy / Low-Priority', t.courtesy_low_priority, 'Not tasks — of ' + fmt(t.raw_needs_my_response) + ' raw “Needs My Response”')
+      + makeCard('USD Follow-ups Due Now', f.follow_up_now_due, fmt(ft.THIS_MONTH || 0) + ' this month · ' + fmt(ft.KEEP_WARM || 0) + ' keep-warm · CRM backlog ' + fmt(f.usd_crm_followups_due_backlog));
+  }
 }
 
 function doRenderKpis() {
@@ -6066,6 +6139,14 @@ window.doApplyKpi = function(code) {
   if (a) a.scrollIntoView({ behavior: 'smooth', block: 'start' });
 };
 
+// Route target (e.g. Executive Overview card): always SETS the KPI filter,
+// never toggles it off when the page already had it selected.
+window.doShowKpi = function(code) {
+  if (!DO_KPI_FILTERS[code]) return;
+  doState.kpi = null;
+  window.doApplyKpi(code);
+};
+
 window.doSelectQueue = function(q) {
   doState.kpi = null;
   doState.queue = q;
@@ -6107,11 +6188,21 @@ function renderDailyOutreach() {
   doDraft = doLoadDraft();
   doById = {};
   (X.rows || []).forEach(r => { doById[r.id] = r; });
-  // Drop draft ticks for contacts no longer in any queue.
-  Object.keys(doDraft).forEach(id => { if (!doById[id]) delete doDraft[id]; });
+  // Drop draft ticks for contacts no longer in any queue, and ticks that the
+  // private manual log now contains (those are shown as Logged instead).
+  Object.keys(doDraft).forEach(id => {
+    const d = doDraft[id];
+    if (!doById[id]) { delete doDraft[id]; return; }
+    if (!d.aid) d.aid = doActionId(id, d.date, d.type);
+    if (doIsLogged(doById[id], d.aid)) delete doDraft[id];
+  });
+  doSaveDraft(doDraft);
 
   document.getElementById('do-note').innerHTML =
     'Data as of the <strong>' + doEsc(X.report_date || X.as_of_date) + '</strong> snapshot (built ' + doEsc(X.as_of_date) + '). '
+    + (((D.meta || {}).messages_freshness || {}).latest_message_date_in_export
+        ? 'Messages export ' + doEsc(D.meta.messages_freshness.messages_current_snapshot_date || '') + ' (newest message in it: ' + doEsc(D.meta.messages_freshness.latest_message_date_in_export) + '). '
+        : '')
     + 'Due/overdue dates are evaluated against today’s date in your browser (' + doToday() + '). '
     + doEsc(X.note || '');
 

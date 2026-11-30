@@ -68,6 +68,26 @@ def write_message_freshness(
     return record
 
 
+def latest_message_date(path) -> str | None:
+    """Date (YYYY-MM-DD) of the newest message inside a messages.csv export.
+    Export freshness (the snapshot date) and the latest actual message are
+    different things: an export taken on Sunday can legitimately end on an
+    earlier day when no messages were exchanged since."""
+    try:
+        import pandas as pd
+        p = Path(path)
+        if not p.exists():
+            return None
+        df = pd.read_csv(p, usecols=lambda c: c.strip().upper() == "DATE", encoding="utf-8", dtype=str)
+        if df.empty:
+            return None
+        d = pd.to_datetime(df.iloc[:, 0], errors="coerce", utc=True).max()
+        return None if pd.isna(d) else d.date().isoformat()
+    except Exception as exc:  # pragma: no cover - defensive
+        logger.warning(f"  latest_message_date: could not read {path}: {exc}")
+        return None
+
+
 def read_message_freshness() -> dict:
     """Read the last-written freshness record, falling back to safe defaults
     (assume current/refreshed) if none exists yet."""
